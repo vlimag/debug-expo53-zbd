@@ -1,4 +1,4 @@
-package com.vitorzebedee.mobilewallet
+package io.zebedee.wallet
 import expo.modules.splashscreen.SplashScreenManager
 
 import android.os.Build

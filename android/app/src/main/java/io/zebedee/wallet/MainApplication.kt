@@ -1,4 +1,4 @@
-package com.vitorzebedee.mobilewallet
+package io.zebedee.wallet
 
 import android.app.Application
 import android.content.res.Configuration

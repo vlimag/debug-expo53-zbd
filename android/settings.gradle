@@ -31,7 +31,7 @@ extensions.configure(com.facebook.react.ReactSettingsExtension) { ex ->
 }
 expoAutolinking.useExpoModules()
 
-rootProject.name = 'mobile-wallet'
+rootProject.name = 'zbd-mobile-wallet'
 
 expoAutolinking.useExpoVersionCatalog()
 
