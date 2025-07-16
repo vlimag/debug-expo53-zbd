@@ -1,0 +1,1 @@
+export const HIDDEN_PROMOS_KEY = 'HIDDEN_PROMOS_KEY';

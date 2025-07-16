@@ -40,3 +40,8 @@ yarn-error.*
 *.tsbuildinfo
 
 app-example
+
+ios/Pods/AppLovinSDK/
+updates/
+index.ts
+src/__mocks__/async-storage.ts

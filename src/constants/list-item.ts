@@ -1,0 +1,3 @@
+export const LIST_ITEM_PRIMARY = 'PRIMARY';
+
+export const LIST_ITEM_SECONDARY = 'SECONDARY';

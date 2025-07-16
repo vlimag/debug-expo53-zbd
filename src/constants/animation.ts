@@ -1,0 +1,1 @@
+export const LOGIN_LOADER_FADE_OUT_DELAY = 2000;

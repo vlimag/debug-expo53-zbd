@@ -1,0 +1,23 @@
+export type ChargeType = {
+  amount: string;
+  apikey: string | null | undefined;
+  callbackUrl: string | null | undefined;
+  createdAt: string;
+  created_at: string;
+  description: string;
+  entityId: string | null | undefined;
+  id: string;
+  internalId: string | null | undefined;
+  invoiceAmount: string;
+  invoiceConfirmedAt: string | null | undefined;
+  invoiceExpiresAt: string;
+  invoiceId: string;
+  invoiceRequest: string;
+  name: string | null | undefined;
+  staticChargeId: string | null | undefined;
+  status: string;
+  transactionId: string;
+  unit: string;
+  updatedAt: string;
+  walletId: string;
+};

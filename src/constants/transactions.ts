@@ -1,0 +1,108 @@
+/**
+ * Copyright (c) Zebedee, Inc. and its affiliates.
+ *
+ * ZEBEDEE Wallet can not be copied and/or distributed without the express
+ * permission of Zebedee, Inc. and its affiliates.
+ */
+export const MOONPAY_TOPUP = 'MOONPAY_BUY';
+
+export const BANXA_BUY = 'BANXA_BUY';
+
+export const SYSTEM = 'TRANSACTION_TYPE_SYSTEM';
+
+export const CHARGE = 'TRANSACTION_TYPE_CHARGE';
+
+export const PAYMENT = 'TRANSACTION_TYPE_PAYMENT';
+
+export const TRANSFER = 'TRANSACTION_TYPE_TRANSFER';
+
+export const WITHDRAWAL = 'TRANSACTION_TYPE_WITHDRAWAL';
+
+export const BTS_TOP_UP = 'TRANSACTION_TYPE_BTS_TOP_UP';
+
+export const PEER_PAYMENT = 'TRANSACTION_TYPE_PEER_PAYMENT';
+
+export const LINKED_ACCOUNT_PAYMENT = 'LINKED_ACCOUNT_PAYMENT';
+
+export const CREATE_VOUCHER = 'TRANSACTION_TYPE_CREATE_VOUCHER';
+
+export const REDEEM_VOUCHER = 'TRANSACTION_TYPE_REDEEM_VOUCHER';
+
+export const REVOKE_VOUCHER = 'TRANSACTION_TYPE_REVOKE_VOUCHER';
+
+export const EXTERNAL_CHARGE = 'TRANSACTION_TYPE_EXTERNAL_CHARGE';
+
+export const INITIAL_BALANCE = 'TRANSACTION_TYPE_INITIAL_BALANCE';
+
+export const LIGHTNING_ADDRESS_PAYMENT = 'LIGHTNING_ADDRESS_PAYMENT';
+
+export const TRANSACTION_TYPES = {
+  CHARGE,
+  SYSTEM,
+  PAYMENT,
+  TRANSFER,
+  WITHDRAWAL,
+  BTS_TOP_UP,
+  PEER_PAYMENT,
+  CREATE_VOUCHER,
+  REDEEM_VOUCHER,
+  REVOKE_VOUCHER,
+  INITIAL_BALANCE,
+  EXTERNAL_CHARGE,
+  MOONPAY_TOPUP,
+  BANXA_BUY,
+  LINKED_ACCOUNT_PAYMENT,
+  LIGHTNING_ADDRESS_PAYMENT,
+};
+
+export const DEBIT = 'TRANSACTION_FLOW_DEBIT';
+
+export const CREDIT = 'TRANSACTION_FLOW_CREDIT';
+
+export const INITIAL = 'TRANSACTION_FLOW_INITIAL';
+
+export const TRANSACTION_FLOWS = {
+  DEBIT,
+  CREDIT,
+  INITIAL,
+};
+
+export const PROCESSING = 'TRANSACTION_STATUS_PROCESSING';
+
+export const COMPLETED = 'TRANSACTION_STATUS_COMPLETED';
+
+export const PENDING = 'TRANSACTION_STATUS_PENDING';
+
+export const EXPIRED = 'TRANSACTION_STATUS_EXPIRED';
+
+export const FAILED = 'TRANSACTION_STATUS_FAILED';
+
+export const ERROR = 'TRANSACTION_STATUS_ERROR';
+
+export const TRANSACTION_STATUS = {
+  PROCESSING,
+  COMPLETED,
+  EXPIRED,
+  PENDING,
+  FAILED,
+  ERROR,
+};
+
+export const DISCORD = 'discord-bot';
+
+export const TELEGRAM = 'telegram-bot';
+const STREAMER = 'streamer-app';
+const TWITCH = 'twitch-extension';
+const MOBILE_WALLET = 'mobile-wallet';
+const BROWSER_EXTENSION = 'browser-extension';
+
+export const TRANSACTION_SOURCE_APPS: Record<string, any> = {
+  TWITCH,
+  DISCORD,
+  TELEGRAM,
+  STREAMER,
+  MOBILE_WALLET,
+  BROWSER_EXTENSION,
+};
+
+export const EXTENSION_APPS = [TWITCH, DISCORD, TELEGRAM];
