@@ -96,6 +96,6 @@ export default {
       appVersion: packageInfo.version,
       unleashProxyUrl: `${BASE_URL}/unleash/proxy`,
     },
-    plugins: ['expo-asset', 'expo-font'],
+    plugins: ['expo-font'],
   },
 };
