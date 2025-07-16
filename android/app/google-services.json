@@ -1,0 +1,159 @@
+{
+    "project_info": {
+      "project_number": "27325081412",
+      "firebase_url": "https://io-zebedee-wallet.firebaseio.com",
+      "project_id": "io-zebedee-wallet",
+      "storage_bucket": "io-zebedee-wallet.appspot.com"
+    },
+    "client": [
+      {
+        "client_info": {
+          "mobilesdk_app_id": "1:27325081412:android:e553450f65202929a35911",
+          "android_client_info": {
+            "package_name": "io.zebedee.preview.wallet"
+          }
+        },
+        "oauth_client": [
+          {
+            "client_id": "27325081412-oildglq5s0sbrof18gnedb96va3gjkit.apps.googleusercontent.com",
+            "client_type": 3
+          }
+        ],
+        "api_key": [
+          {
+            "current_key": "AIzaSyABv3nX2M4uDEN3h1oaEnePDfNYp_ClrRI"
+          }
+        ],
+        "services": {
+          "appinvite_service": {
+            "other_platform_oauth_client": [
+              {
+                "client_id": "27325081412-oildglq5s0sbrof18gnedb96va3gjkit.apps.googleusercontent.com",
+                "client_type": 3
+              },
+              {
+                "client_id": "27325081412-1s7hcht0vmblnksguuvb4aupdvigg943.apps.googleusercontent.com",
+                "client_type": 2,
+                "ios_info": {
+                  "bundle_id": "io.zebedee.dev.wallet"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "client_info": {
+          "mobilesdk_app_id": "1:27325081412:android:be6fb4bbd40e848da35911",
+          "android_client_info": {
+            "package_name": "io.zebedee.dev.wallet"
+          }
+        },
+        "oauth_client": [
+          {
+            "client_id": "27325081412-oildglq5s0sbrof18gnedb96va3gjkit.apps.googleusercontent.com",
+            "client_type": 3
+          }
+        ],
+        "api_key": [
+          {
+            "current_key": "AIzaSyABv3nX2M4uDEN3h1oaEnePDfNYp_ClrRI"
+          }
+        ],
+        "services": {
+          "appinvite_service": {
+            "other_platform_oauth_client": [
+              {
+                "client_id": "27325081412-oildglq5s0sbrof18gnedb96va3gjkit.apps.googleusercontent.com",
+                "client_type": 3
+              },
+              {
+                "client_id": "27325081412-4dpnt1oktr8n5ok4l9vgh39s2angodjm.apps.googleusercontent.com",
+                "client_type": 2,
+                "ios_info": {
+                  "bundle_id": "io.zebedee.demo.wallet",
+                  "app_store_id": "1605810075"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "client_info": {
+          "mobilesdk_app_id": "1:27325081412:android:81ce9b4727c0baa8a35911",
+          "android_client_info": {
+            "package_name": "io.zebedee.qa.wallet"
+          }
+        },
+        "oauth_client": [
+          {
+            "client_id": "27325081412-oildglq5s0sbrof18gnedb96va3gjkit.apps.googleusercontent.com",
+            "client_type": 3
+          }
+        ],
+        "api_key": [
+          {
+            "current_key": "AIzaSyABv3nX2M4uDEN3h1oaEnePDfNYp_ClrRI"
+          }
+        ],
+        "services": {
+          "appinvite_service": {
+            "other_platform_oauth_client": [
+              {
+                "client_id": "27325081412-oildglq5s0sbrof18gnedb96va3gjkit.apps.googleusercontent.com",
+                "client_type": 3
+              },
+              {
+                "client_id": "27325081412-4dpnt1oktr8n5ok4l9vgh39s2angodjm.apps.googleusercontent.com",
+                "client_type": 2,
+                "ios_info": {
+                  "bundle_id": "io.zebedee.demo.wallet",
+                  "app_store_id": "1605810075"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "client_info": {
+          "mobilesdk_app_id": "1:27325081412:android:033b0c4b6e9c8279a35911",
+          "android_client_info": {
+            "package_name": "io.zebedee.wallet"
+          }
+        },
+        "oauth_client": [
+          {
+            "client_id": "27325081412-oildglq5s0sbrof18gnedb96va3gjkit.apps.googleusercontent.com",
+            "client_type": 3
+          }
+        ],
+        "api_key": [
+          {
+            "current_key": "AIzaSyABv3nX2M4uDEN3h1oaEnePDfNYp_ClrRI"
+          }
+        ],
+        "services": {
+          "appinvite_service": {
+            "other_platform_oauth_client": [
+              {
+                "client_id": "27325081412-oildglq5s0sbrof18gnedb96va3gjkit.apps.googleusercontent.com",
+                "client_type": 3
+              },
+              {
+                "client_id": "27325081412-4dpnt1oktr8n5ok4l9vgh39s2angodjm.apps.googleusercontent.com",
+                "client_type": 2,
+                "ios_info": {
+                  "bundle_id": "io.zebedee.demo.wallet",
+                  "app_store_id": "1605810075"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "configuration_version": "1"
+  }
+  
