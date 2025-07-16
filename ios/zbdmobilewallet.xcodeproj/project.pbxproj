@@ -10,7 +10,7 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		2B03ADA37419CD5E7367A6E9 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5221B38E10B72C7BA7842BB6 /* ExpoModulesProvider.swift */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
-		A47A795A1939DB09506E428D /* Pods_zbdmobilewallet.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9A6F8EE7F3E10B71E900ED9A /* Pods_zbdmobilewallet.framework */; };
+		55F4A0FD323191670930DD73 /* Pods_zbdmobilewallet.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6981F209B98FE51F216CFAAE /* Pods_zbdmobilewallet.framework */; };
 		B47C078B472EDAE9F4556724 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 511B8C73FD74C4E6DFD5A0E2 /* PrivacyInfo.xcprivacy */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
 		F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 /* AppDelegate.swift */; };
@@ -24,7 +24,7 @@
 		18669EEBFB009D5793F0B43E /* Pods-zbdmobilewallet.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-zbdmobilewallet.release.xcconfig"; path = "Target Support Files/Pods-zbdmobilewallet/Pods-zbdmobilewallet.release.xcconfig"; sourceTree = "<group>"; };
 		511B8C73FD74C4E6DFD5A0E2 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = zbdmobilewallet/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		5221B38E10B72C7BA7842BB6 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-zbdmobilewallet/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
-		9A6F8EE7F3E10B71E900ED9A /* Pods_zbdmobilewallet.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_zbdmobilewallet.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		6981F209B98FE51F216CFAAE /* Pods_zbdmobilewallet.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_zbdmobilewallet.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = zbdmobilewallet/SplashScreen.storyboard; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
@@ -37,7 +37,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A47A795A1939DB09506E428D /* Pods_zbdmobilewallet.framework in Frameworks */,
+				55F4A0FD323191670930DD73 /* Pods_zbdmobilewallet.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -72,7 +72,7 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				9A6F8EE7F3E10B71E900ED9A /* Pods_zbdmobilewallet.framework */,
+				6981F209B98FE51F216CFAAE /* Pods_zbdmobilewallet.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
