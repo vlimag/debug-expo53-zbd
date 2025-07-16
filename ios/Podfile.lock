@@ -21,6 +21,8 @@ PODS:
     - React-Core
     - ReactCommon/turbomodule/core
   - boost (1.84.0)
+  - BVLinearGradient (2.5.6):
+    - React
   - DoubleConversion (1.1.6)
   - EASClient (0.14.4):
     - ExpoModulesCore
@@ -278,6 +280,8 @@ PODS:
   - hermes-engine (0.79.5):
     - hermes-engine/Pre-built (= 0.79.5)
   - hermes-engine/Pre-built (0.79.5)
+  - ImageColors (2.5.0):
+    - ExpoModulesCore
   - InMobiSDK (10.7.5)
   - Intercom (17.2.2)
   - intercom-react-native (7.2.0):
@@ -315,6 +319,7 @@ PODS:
   - onfido-react-native-sdk (11.0.0):
     - Onfido (~> 29.8.0)
     - React
+  - Plaid (6.2.1)
   - PromisesObjC (2.4.0)
   - RCT-Folly (2024.11.18.00):
     - boost
@@ -1697,6 +1702,39 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
+  - react-native-date-picker (4.2.13):
+    - React-Core
+  - react-native-get-random-values (1.11.0):
+    - React-Core
+  - react-native-ios-context-menu (1.15.3):
+    - React-Core
+  - react-native-plaid-link-sdk (12.2.1):
+    - DoubleConversion
+    - glog
+    - hermes-engine
+    - Plaid (~> 6.2.1)
+    - RCT-Folly (= 2024.11.18.00)
+    - RCTRequired
+    - RCTTypeSafety
+    - React-Core
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-hermes
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/bridging
+    - ReactCommon/turbomodule/core
+    - Yoga
+  - react-native-restart (0.0.27):
+    - React-Core
   - react-native-safe-area-context (5.4.0):
     - DoubleConversion
     - glog
@@ -1772,6 +1810,8 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
+  - react-native-sensitive-info (6.0.0-alpha.9):
+    - React-Core
   - react-native-skia (1.10.2):
     - DoubleConversion
     - glog
@@ -2217,6 +2257,8 @@ PODS:
     - React-logger (= 0.79.5)
     - React-perflogger (= 0.79.5)
     - React-utils (= 0.79.5)
+  - ReactNativeExceptionHandler (2.10.10):
+    - React-Core
   - RNAppleAuthentication (2.3.0):
     - React-Core
   - RNCAsyncStorage (1.23.1):
@@ -2296,6 +2338,8 @@ PODS:
     - Yoga
   - RNCPushNotificationIOS (1.10.1):
     - React-Core
+  - RNDeviceInfo (11.1.0):
+    - React-Core
   - RNFastImage (8.9.1):
     - DoubleConversion
     - glog
@@ -2370,6 +2414,8 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
+  - RNFS (2.20.0):
+    - React-Core
   - RNGestureHandler (2.24.0):
     - DoubleConversion
     - glog
@@ -2395,6 +2441,8 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
+  - RNLocalize (2.2.4):
+    - React-Core
   - RNReanimated (3.17.5):
     - DoubleConversion
     - glog
@@ -2622,6 +2670,7 @@ DEPENDENCIES:
   - AppLovinSDK
   - bitlabs (from `../node_modules/bitlabs`)
   - boost (from `../node_modules/react-native/third-party-podspecs/boost.podspec`)
+  - BVLinearGradient (from `../node_modules/react-native-linear-gradient`)
   - DoubleConversion (from `../node_modules/react-native/third-party-podspecs/DoubleConversion.podspec`)
   - EASClient (from `../node_modules/expo-eas-client/ios`)
   - EXConstants (from `../node_modules/expo-constants/ios`)
@@ -2660,6 +2709,7 @@ DEPENDENCIES:
   - glog (from `../node_modules/react-native/third-party-podspecs/glog.podspec`)
   - GoogleUtilities
   - hermes-engine (from `../node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec`)
+  - ImageColors (from `../node_modules/react-native-image-colors/ios`)
   - "intercom-react-native (from `../node_modules/@intercom/intercom-react-native`)"
   - MixpanelReactNative (from `../node_modules/mixpanel-react-native`)
   - "onfido-react-native-sdk (from `../node_modules/@onfido/react-native-sdk`)"
@@ -2700,7 +2750,13 @@ DEPENDENCIES:
   - react-native-applovin-max (from `../node_modules/react-native-applovin-max`)
   - react-native-appsflyer (from `../node_modules/react-native-appsflyer`)
   - "react-native-blur (from `../node_modules/@react-native-community/blur`)"
+  - react-native-date-picker (from `../node_modules/react-native-date-picker`)
+  - react-native-get-random-values (from `../node_modules/react-native-get-random-values`)
+  - react-native-ios-context-menu (from `../node_modules/react-native-ios-context-menu`)
+  - react-native-plaid-link-sdk (from `../node_modules/react-native-plaid-link-sdk`)
+  - react-native-restart (from `../node_modules/react-native-restart`)
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
+  - react-native-sensitive-info (from `../node_modules/react-native-sensitive-info`)
   - "react-native-skia (from `../node_modules/@shopify/react-native-skia`)"
   - "react-native-slider (from `../node_modules/@react-native-community/slider`)"
   - "react-native-usage-stats-manager (from `../node_modules/@brighthustle/react-native-usage-stats-manager`)"
@@ -2736,12 +2792,14 @@ DEPENDENCIES:
   - ReactAppDependencyProvider (from `build/generated/ios`)
   - ReactCodegen (from `build/generated/ios`)
   - ReactCommon/turbomodule/core (from `../node_modules/react-native/ReactCommon`)
+  - ReactNativeExceptionHandler (from `../node_modules/react-native-exception-handler`)
   - "RNAppleAuthentication (from `../node_modules/@invertase/react-native-apple-authentication`)"
   - "RNCAsyncStorage (from `../node_modules/@react-native-async-storage/async-storage`)"
   - "RNCCheckbox (from `../node_modules/@react-native-community/checkbox`)"
   - "RNCClipboard (from `../node_modules/@react-native-clipboard/clipboard`)"
   - "RNCMaskedView (from `../node_modules/@react-native-masked-view/masked-view`)"
   - "RNCPushNotificationIOS (from `../node_modules/@react-native-community/push-notification-ios`)"
+  - RNDeviceInfo (from `../node_modules/react-native-device-info`)
   - "RNFastImage (from `../node_modules/@d11/react-native-fast-image`)"
   - "RNFBAnalytics (from `../node_modules/@react-native-firebase/analytics`)"
   - "RNFBApp (from `../node_modules/@react-native-firebase/app`)"
@@ -2749,7 +2807,9 @@ DEPENDENCIES:
   - "RNFBMessaging (from `../node_modules/@react-native-firebase/messaging`)"
   - "RNFingerprintjsPro (from `../node_modules/@fingerprintjs/fingerprintjs-pro-react-native`)"
   - "RNFlashList (from `../node_modules/@shopify/flash-list`)"
+  - RNFS (from `../node_modules/react-native-fs`)
   - RNGestureHandler (from `../node_modules/react-native-gesture-handler`)
+  - RNLocalize (from `../node_modules/react-native-localize`)
   - RNReanimated (from `../node_modules/react-native-reanimated`)
   - RNScreens (from `../node_modules/react-native-screens`)
   - "RNSentry (from `../node_modules/@sentry/react-native`)"
@@ -2783,6 +2843,7 @@ SPEC REPOS:
     - Mixpanel-swift
     - nanopb
     - Onfido
+    - Plaid
     - PromisesObjC
     - ReachabilitySwift
     - React-Codegen
@@ -2799,6 +2860,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/bitlabs"
   boost:
     :podspec: "../node_modules/react-native/third-party-podspecs/boost.podspec"
+  BVLinearGradient:
+    :path: "../node_modules/react-native-linear-gradient"
   DoubleConversion:
     :podspec: "../node_modules/react-native/third-party-podspecs/DoubleConversion.podspec"
   EASClient:
@@ -2872,6 +2935,8 @@ EXTERNAL SOURCES:
   hermes-engine:
     :podspec: "../node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec"
     :tag: hermes-2025-06-04-RNv0.79.3-7f9a871eefeb2c3852365ee80f0b6733ec12ac3b
+  ImageColors:
+    :path: "../node_modules/react-native-image-colors/ios"
   intercom-react-native:
     :path: "../node_modules/@intercom/intercom-react-native"
   MixpanelReactNative:
@@ -2948,8 +3013,20 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-appsflyer"
   react-native-blur:
     :path: "../node_modules/@react-native-community/blur"
+  react-native-date-picker:
+    :path: "../node_modules/react-native-date-picker"
+  react-native-get-random-values:
+    :path: "../node_modules/react-native-get-random-values"
+  react-native-ios-context-menu:
+    :path: "../node_modules/react-native-ios-context-menu"
+  react-native-plaid-link-sdk:
+    :path: "../node_modules/react-native-plaid-link-sdk"
+  react-native-restart:
+    :path: "../node_modules/react-native-restart"
   react-native-safe-area-context:
     :path: "../node_modules/react-native-safe-area-context"
+  react-native-sensitive-info:
+    :path: "../node_modules/react-native-sensitive-info"
   react-native-skia:
     :path: "../node_modules/@shopify/react-native-skia"
   react-native-slider:
@@ -3020,6 +3097,8 @@ EXTERNAL SOURCES:
     :path: build/generated/ios
   ReactCommon:
     :path: "../node_modules/react-native/ReactCommon"
+  ReactNativeExceptionHandler:
+    :path: "../node_modules/react-native-exception-handler"
   RNAppleAuthentication:
     :path: "../node_modules/@invertase/react-native-apple-authentication"
   RNCAsyncStorage:
@@ -3032,6 +3111,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@react-native-masked-view/masked-view"
   RNCPushNotificationIOS:
     :path: "../node_modules/@react-native-community/push-notification-ios"
+  RNDeviceInfo:
+    :path: "../node_modules/react-native-device-info"
   RNFastImage:
     :path: "../node_modules/@d11/react-native-fast-image"
   RNFBAnalytics:
@@ -3046,8 +3127,12 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@fingerprintjs/fingerprintjs-pro-react-native"
   RNFlashList:
     :path: "../node_modules/@shopify/flash-list"
+  RNFS:
+    :path: "../node_modules/react-native-fs"
   RNGestureHandler:
     :path: "../node_modules/react-native-gesture-handler"
+  RNLocalize:
+    :path: "../node_modules/react-native-localize"
   RNReanimated:
     :path: "../node_modules/react-native-reanimated"
   RNScreens:
@@ -3067,6 +3152,7 @@ SPEC CHECKSUMS:
   BEMCheckBox: 5ba6e37ade3d3657b36caecc35c8b75c6c2b1a4e
   bitlabs: 5d4b49fb3bc1c23960709462f75a5037fd794cc1
   boost: 7e761d76ca2ce687f7cc98e698152abd03a18f90
+  BVLinearGradient: e3aad03778a456d77928f594a649e96995f1c872
   DoubleConversion: cb417026b2400c8f53ae97020b2be961b59470cb
   EASClient: 5944ca4aea2836e5ecc5158381f3d4eb43b30e56
   EXConstants: 9d62a46a36eae6d28cb978efcbc68aef354d1704
@@ -3115,6 +3201,7 @@ SPEC CHECKSUMS:
   GoogleDataTransport: aae35b7ea0c09004c3797d53c8c41f66f219d6a7
   GoogleUtilities: 00c88b9a86066ef77f0da2fab05f65d7768ed8e1
   hermes-engine: f03b0e06d3882d71e67e45b073bb827da1a21aae
+  ImageColors: 44c86bc2d1f98b401f0d96a95a61039ce5deb776
   InMobiSDK: 728c861e41cd738eaf0a26b87f0e3f945e8c5602
   Intercom: 9676d5bde35c84f32c43cb66e88d5f6f43c4cdc0
   intercom-react-native: 317a729e085695938ba74b8abab7f70ddfe4d4b4
@@ -3126,6 +3213,7 @@ SPEC CHECKSUMS:
   nanopb: fad817b59e0457d11a5dfbde799381cd727c1275
   Onfido: 377f3f8c617e22a3784f4b5431259db5bf18c758
   onfido-react-native-sdk: dc158664664b3d7e2056c99c57373fc4403d4d15
+  Plaid: 1e50e49b78f5a6137499ee36334e2b125c4b78de
   PromisesObjC: f5707f49cb48b9636751c5b2e7d227e43fba9f47
   RCT-Folly: 36fe2295e44b10d831836cc0d1daec5f8abcf809
   RCTDeprecation: 5f638f65935e273753b1f31a365db6a8d6dc53b5
@@ -3164,7 +3252,13 @@ SPEC CHECKSUMS:
   react-native-applovin-max: 7539ab5884a338b7115050b08220c448466d0256
   react-native-appsflyer: 37a0053df435bb76c330c5c15488dca29a3baa9b
   react-native-blur: d179f9d0898977578a42b0b536d4df57b8d7bd21
+  react-native-date-picker: 04e866ba4e7857f83abd504ad42e787f0f02ae00
+  react-native-get-random-values: 21325b2244dfa6b58878f51f9aa42821e7ba3d06
+  react-native-ios-context-menu: e529171ba760a1af7f2ef0729f5a7f4d226171c5
+  react-native-plaid-link-sdk: f574a4454d435a51d21c743b1284abcd395ace14
+  react-native-restart: 7595693413fe3ca15893702f2c8306c62a708162
   react-native-safe-area-context: 6cec90ce53951d3b52dc73e873323a4a7662fc0c
+  react-native-sensitive-info: d44e909d065f9c0e15734245e5dd6a24b82e3dcd
   react-native-skia: 1f398e119428b0c89b55cb8980d8a22d98095d41
   react-native-slider: b5c4e3729a58e6ece33e7c05a405e62b5f47c729
   react-native-usage-stats-manager: 6557d28fb852d0cb99874e8c0dc64f77bcaebae9
@@ -3200,12 +3294,14 @@ SPEC CHECKSUMS:
   ReactAppDependencyProvider: c42e7abdd2228ae583bdabc3dcd8e5cda6bef944
   ReactCodegen: 28eb66b3670b0f91cae893a4b3b34813c305c34f
   ReactCommon: 3dbed0a44e9e5d7b77b0f35983633aa5d33c9694
+  ReactNativeExceptionHandler: b11ff67c78802b2f62eed0e10e75cb1ef7947c60
   RNAppleAuthentication: e99eaf3c4c01ad8ecb6125dd6f0cfd98871685b5
   RNCAsyncStorage: 02af3cf64309b34a7d771c5451bc1cc88649b186
   RNCCheckbox: a3ca9978cb0846b981d28da4e9914bd437403d77
   RNCClipboard: c203044b2c781e761d29fc3aca465ecf71dee762
   RNCMaskedView: 16e6917a83e0696d3b5edd69f940c2e1fb377a66
   RNCPushNotificationIOS: 87b8d16d3ede4532745e05b03c42cff33a36cc45
+  RNDeviceInfo: b899ce37a403a4dea52b7cb85e16e49c04a5b88e
   RNFastImage: 26da8fb6e76a631488a6aa8f5c9e1d808a000b7b
   RNFBAnalytics: 92d41567b8420bf7c76646b72a09196600f27fc7
   RNFBApp: 2c88b4fc4bcecf25ff9077abde08f4b1cbaff4c6
@@ -3213,7 +3309,9 @@ SPEC CHECKSUMS:
   RNFBMessaging: 67ede2b8c07a00902f24dd5819b2c75901a75669
   RNFingerprintjsPro: 2b3b6da66c092c49f75156bfd20fecd9e6144499
   RNFlashList: ef5d2dafad9480843c5c828246db7d165978fc92
+  RNFS: 4ac0f0ea233904cb798630b3c077808c06931688
   RNGestureHandler: 85b0463dbfed54eaba4360e31c0aa1a0fe83a6a6
+  RNLocalize: 0df7970cfc60389f00eb62fd7c097dc75af3fb4f
   RNReanimated: 7b926938d4190114e5848b5b022d83dbc2c0fe2c
   RNScreens: d9d5d8a2a484bb4446968bfa00db991f1117db44
   RNSentry: 0b6bc0b92c1e4521e81f0720b676ac6458de1ce2

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>27325081412-4dpnt1oktr8n5ok4l9vgh39s2angodjm.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.27325081412-4dpnt1oktr8n5ok4l9vgh39s2angodjm</string>
+	<key>API_KEY</key>
+	<string>AIzaSyCguJ0o4VCUv0b5NUpsbqKOyoHV6A33Nik</string>
+	<key>GCM_SENDER_ID</key>
+	<string>27325081412</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>io.zebedee.preview.wallet</string>
+	<key>PROJECT_ID</key>
+	<string>io-zebedee-wallet</string>
+	<key>STORAGE_BUCKET</key>
+	<string>io-zebedee-wallet.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:27325081412:ios:60e6bfafa6420d14a35911</string>
+	<key>DATABASE_URL</key>
+	<string>https://io-zebedee-wallet.firebaseio.com</string>
+</dict>
+</plist>
