@@ -1,0 +1,11 @@
+// Internal WS Events
+export const INT_WS_SUBSCRIBE_TO_INVOICE = 'INT_WS_SUBSCRIBE_TO_INVOICE';
+
+export const INT_WS_SUBSCRIBE_TO_WITHDRAWAL_REQUEST = 'INT_WS_SUBSCRIBE_TO_WITHDRAWAL_REQUEST';
+
+export const INT_WS_PAYMENT_SUCCESS = 'INT_WS_PAYMENT_SUCCESS'; // export const INT_WS_CONNECTION_SUCCESS = 'INT_WS_CONNECTION_SUCCESS';
+// export const INT_WS_DISCONNECT = 'INT_WS_DISCONNECT';
+// export const INT_WS_PAYMENT = 'INT_WS_PAYMENT';
+// export const INT_WS_PING = 'ping';
+// // External WS Events
+// export const WS_MESSAGE_EVENT = 'message';

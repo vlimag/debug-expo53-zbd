@@ -1,0 +1,24 @@
+export type WithdrawalRequestType = {
+  amount: string;
+  apikey?: string;
+  callbackUrl?: string;
+  createdAt: string;
+  description: string;
+  entityId?: string;
+  expiresAt: string;
+  fastLnurl: string;
+  fee?: string;
+  id: string;
+  internalId?: string;
+  invoiceId?: string;
+  lnurl: string;
+  name?: string;
+  secret: string;
+  status: string;
+  transactionId: string;
+  type: string;
+  unit: string;
+  updatedAt: string;
+  userId: string;
+  walletId: string;
+};

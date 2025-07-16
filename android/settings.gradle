@@ -32,6 +32,14 @@ extensions.configure(com.facebook.react.ReactSettingsExtension) { ex ->
 expoAutolinking.useExpoModules()
 
 rootProject.name = 'zbd-mobile-wallet'
+include ':react-native-adjoe-sdk'
+project(':react-native-adjoe-sdk').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-adjoe-sdk/android')
+
+include ':react-native-reanimated'
+project(':react-native-reanimated').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-reanimated/android')
+
+include ':react-native-appsflyer'
+project(':react-native-appsflyer').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-appsflyer/android')
 
 expoAutolinking.useExpoVersionCatalog()
 

@@ -41,6 +41,10 @@ target 'zbdmobilewallet' do
   pod 'GoogleUtilities', :modular_headers => true
   pod 'FirebaseCoreInternal', :modular_headers => true
 
+  # Applovin
+  pod 'AppLovinSDK'
+  pod 'AppLovinMediationInMobiAdapter'
+
   use_react_native!(
     :path => config[:reactNativePath],
     :hermes_enabled => podfile_properties['expo.jsEngine'] == nil || podfile_properties['expo.jsEngine'] == 'hermes',
@@ -63,6 +67,20 @@ target 'zbdmobilewallet' do
         target.build_configurations.each do |config|
           config.build_settings['DEFINES_MODULE'] = 'YES'
         end
+      end
+      
+      # Fix for RCT-Folly C++ compilation issues
+      if target.name == 'RCT-Folly'
+        target.build_configurations.each do |config|
+          config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++20'
+          config.build_settings['CLANG_CXX_LIBRARY'] = 'libc++'
+        end
+      end
+      
+      # Fix for C++ compilation issues in React Native 0.79.5
+      target.build_configurations.each do |config|
+        config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++20'
+        config.build_settings['CLANG_CXX_LIBRARY'] = 'libc++'
       end
     end
 

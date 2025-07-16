@@ -1,0 +1,9 @@
+export const GEO_LOCATION_HUBDB = '5650492';
+// Default location - USA
+export const DEFAULT_GEO_LOCATION = 840;
+
+export const GEO_LOCATION = 'GEO_LOCATION';
+
+export const GEOLIST_TYPE_CURRENCY = 'GEOLIST_TYPE_CURRENCY';
+
+export const GEOLIST_TYPE_COUNTRY = 'GEOLIST_TYPE_COUNTRY';
