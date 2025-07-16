@@ -8,7 +8,8 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "postinstall": "patch-package"
   },
   "dependencies": {
     "@expo/vector-icons": "^14.1.0",
@@ -37,7 +38,16 @@
     "react-native-safe-area-context": "5.4.0",
     "react-native-screens": "~4.11.1",
     "react-native-web": "~0.20.0",
-    "react-native-webview": "13.13.5"
+    "react-native-webview": "13.13.5",
+    "@brighthustle/react-native-usage-stats-manager": "0.1.5",
+    "@callstack/react-theme-provider": "3.0.7",
+    "@d11/react-native-fast-image": "8.9.1",
+    "@expo/config": "^10.0.0",
+    "@expo/react-native-action-sheet": "3.13.0",
+    "@fingerprintjs/fingerprintjs-pro-react-native": "3.0.2",
+    "@intercom/intercom-react-native": "7.2.0",
+    "@invertase/react-native-apple-authentication": "2.3.0",
+    "@onfido/react-native-sdk": "11.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

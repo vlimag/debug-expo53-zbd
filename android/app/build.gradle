@@ -89,6 +89,8 @@ android {
 
     namespace 'io.zebedee.wallet'
     defaultConfig {
+        multiDexEnabled true
+
         applicationId 'io.zebedee.wallet'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
@@ -144,6 +146,15 @@ android {
         options.each {
             android.packagingOptions[prop] += it
         }
+    }
+}
+
+configurations.all {
+    c -> c.resolutionStrategy.eachDependency {
+        DependencyResolveDetails dependency ->
+            if (dependency.requested.group == 'org.bouncycastle') {
+                dependency.useTarget 'org.bouncycastle:bcprov-jdk15to18:1.78.1'
+            }
     }
 }
 

@@ -16,6 +16,8 @@ import com.facebook.soloader.SoLoader
 import expo.modules.ApplicationLifecycleDispatcher
 import expo.modules.ReactNativeHostWrapper
 
+import com.intercom.reactnative.IntercomModule;
+
 class MainApplication : Application(), ReactApplication {
 
   override val reactNativeHost: ReactNativeHost = ReactNativeHostWrapper(
@@ -48,6 +50,12 @@ class MainApplication : Application(), ReactApplication {
       load()
     }
     ApplicationLifecycleDispatcher.onApplicationCreate(this)
+
+    IntercomModule.initialize(
+        this,
+        "android_sdk-b9d4d24c09d3f3a7a6eb195d56f9536a1104ae7e",
+        "zbip9sac"
+    )
   }
 
   override fun onConfigurationChanged(newConfig: Configuration) {
