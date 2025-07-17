@@ -1,6 +1,6 @@
+import FastImage from '@d11/react-native-fast-image';
 import React from 'react';
 import styled from 'styled-components/native';
-import FastImage from 'react-native-fast-image';
 
 // Hooks
 import { useSpendLock } from '../../hooks/use-spend-lock';
@@ -9,8 +9,8 @@ import { useSpendLock } from '../../hooks/use-spend-lock';
 import { Modal } from '../modal';
 
 // Assets
-import pending from '../../assets/images/pending-2.png';
 import lock from '../../assets/images/lock.png';
+import pending from '../../assets/images/pending-2.png';
 
 // Constants
 import { spacing } from '../../theme';
@@ -32,17 +32,18 @@ const ModalContent = {
     title: 'Your wallet is locked',
     description: (
       <>
-        Spending is temporarily locked on your wallet while we make sure your account is safe - but don’t worry, you can
-        still earn, and your sats will be safe and sound. {'\n'}
-        {'\n'}Wallets are usually unlocked within 1 hour, but may take up to 24. Please check back later, and contact
-        support if you continue to have issues.
+        Spending is temporarily locked on your wallet while we make sure your account is safe - but
+        don’t worry, you can still earn, and your sats will be safe and sound. {'\n'}
+        {'\n'}Wallets are usually unlocked within 1 hour, but may take up to 24. Please check back
+        later, and contact support if you continue to have issues.
       </>
     ),
     topImage: <LockImg source={lock} />,
   },
   pending: {
     title: 'Your funds are pending.',
-    description: 'Thank you for verifying your identity. Your funds will typically be available within 15-60 minutes.',
+    description:
+      'Thank you for verifying your identity. Your funds will typically be available within 15-60 minutes.',
     topImage: <PendingImg source={pending} />,
   },
 };
@@ -58,7 +59,12 @@ export const SpendLockModal = ({
 }) => {
   const { spendLockShouldKyc, spendLock, spendLockPending } = useSpendLock();
 
-  const content = spendLockShouldKyc || spendLock ? ModalContent.lock : spendLockPending ? ModalContent.pending : null;
+  const content =
+    spendLockShouldKyc || spendLock
+      ? ModalContent.lock
+      : spendLockPending
+      ? ModalContent.pending
+      : null;
 
   if (!content && !isCheckingKycStatus) return null;
 

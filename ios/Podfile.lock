@@ -328,6 +328,32 @@ PODS:
   - logrocket-react-native (1.48.3):
     - LogRocket (= 1.48.3)
     - React
+  - lottie-ios (4.5.0)
+  - lottie-react-native (7.2.2):
+    - DoubleConversion
+    - glog
+    - hermes-engine
+    - lottie-ios (= 4.5.0)
+    - RCT-Folly (= 2024.11.18.00)
+    - RCTRequired
+    - RCTTypeSafety
+    - React-Core
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-hermes
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/bridging
+    - ReactCommon/turbomodule/core
+    - Yoga
   - Mixpanel-swift (4.3.0):
     - Mixpanel-swift/Complete (= 4.3.0)
   - Mixpanel-swift/Complete (4.3.0)
@@ -2884,6 +2910,7 @@ DEPENDENCIES:
   - ImageColors (from `../node_modules/react-native-image-colors/ios`)
   - "intercom-react-native (from `../node_modules/@intercom/intercom-react-native`)"
   - "logrocket-react-native (from `../node_modules/@logrocket/react-native`)"
+  - lottie-react-native (from `../node_modules/lottie-react-native`)
   - MixpanelReactNative (from `../node_modules/mixpanel-react-native`)
   - "onfido-react-native-sdk (from `../node_modules/@onfido/react-native-sdk`)"
   - PlaytimeMonetize (~> 1.8.0)
@@ -3032,6 +3059,7 @@ SPEC REPOS:
     - libdav1d
     - libwebp
     - LogRocket
+    - lottie-ios
     - Mixpanel-swift
     - nanopb
     - Onfido
@@ -3137,6 +3165,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@intercom/intercom-react-native"
   logrocket-react-native:
     :path: "../node_modules/@logrocket/react-native"
+  lottie-react-native:
+    :path: "../node_modules/lottie-react-native"
   MixpanelReactNative:
     :path: "../node_modules/mixpanel-react-native"
   onfido-react-native-sdk:
@@ -3434,6 +3464,8 @@ SPEC CHECKSUMS:
   libwebp: 02b23773aedb6ff1fd38cec7a77b81414c6842a8
   LogRocket: a8631bc85e24105b410eedd397286c3b88db902b
   logrocket-react-native: 81713e57f743a700cde1228d252cfd20af7fc1f6
+  lottie-ios: a881093fab623c467d3bce374367755c272bdd59
+  lottie-react-native: ac85754c6409da43b0b37b58b7042bc050aad57c
   Mixpanel-swift: 2192b9a24cf41b870749e4e0e10fbc9822bb2b4a
   MixpanelReactNative: cd3d7129cfc77d796d07e117846f1f2a9d2fe02d
   nanopb: fad817b59e0457d11a5dfbde799381cd727c1275

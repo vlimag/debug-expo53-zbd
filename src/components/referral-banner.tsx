@@ -1,7 +1,7 @@
+import FastImage from '@d11/react-native-fast-image';
 import React, { ReactNode } from 'react';
 import { View, ViewStyle } from 'react-native';
 import styled from 'styled-components/native';
-import FastImage from 'react-native-fast-image';
 
 // Utils
 import { navigate } from '../router/navigation-service';
@@ -10,17 +10,17 @@ import { navigate } from '../router/navigation-service';
 import friendsBanner from '../assets/images/referrals/fatties.png';
 
 // Components
-import { PrimaryLabel } from './atoms/styled-atoms/styled';
 import { AnimatedTouchable } from './animated-touchable';
+import { PrimaryLabel } from './atoms/styled-atoms/styled';
 
 // Constants
-import { DARK_THEME } from '../constants/themes';
 import { AFFILIATE_ROUTE } from '../constants/routes';
-import { spacing, colors, typo } from '../theme';
+import { DARK_THEME } from '../constants/themes';
+import { colors, spacing, typo } from '../theme';
 
 // Hooks
-import { useScreen } from '../hooks/useScreen';
 import { SETTINGS_AFFILIATE_WRAPPER_ID } from '../constants/tests';
+import { useScreen } from '../hooks/useScreen';
 
 type Props = {
   addon?: ReactNode;
@@ -30,7 +30,8 @@ type Props = {
 
 const Container = styled.View`
   border-radius: ${spacing.base}px;
-  background-color: ${({ theme }) => (theme.type === DARK_THEME ? theme.colors.background7 : colors.white)};
+  background-color: ${({ theme }) =>
+    theme.type === DARK_THEME ? theme.colors.background7 : colors.white};
   overflow: hidden;
   padding: ${spacing.base * 3}px;
 `;
@@ -68,10 +69,13 @@ export const ReferralBanner = ({ addon, pressable, styles }: Props) => {
       <Title>Friends with{'\n'}Benefits</Title>
       <Description>
         Invite a friend and get a {'\n'}
-        <DescriptionBold>20% match</DescriptionBold> of their earnings!{'\n\n'}Invite 5 friends and get a{' '}
-        <DescriptionBold>30% match</DescriptionBold>!
+        <DescriptionBold>20% match</DescriptionBold> of their earnings!{'\n\n'}Invite 5 friends and
+        get a <DescriptionBold>30% match</DescriptionBold>!
       </Description>
-      <Image source={friendsBanner} style={{ width: friendsBannerWidth, height: friendsBannerWidth }} />
+      <Image
+        source={friendsBanner}
+        style={{ width: friendsBannerWidth, height: friendsBannerWidth }}
+      />
     </>
   );
 

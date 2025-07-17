@@ -1,25 +1,25 @@
+import FastImage from '@d11/react-native-fast-image';
 import React, { ReactNode } from 'react';
 import { View, ViewStyle } from 'react-native';
-import styled from 'styled-components/native';
-import FastImage from 'react-native-fast-image';
 import { useSelector } from 'react-redux';
+import styled from 'styled-components/native';
 
 // Utils
 import { navigate } from '../router/navigation-service';
 
 // Assets
 import friendsBanner from '../assets/images/referrals/fatties-2.png';
-import zbdLogoLight from '../assets/images/zbd-sparkles-light.png';
 import zbdLogoDark from '../assets/images/zbd-sparkles-dark.png';
+import zbdLogoLight from '../assets/images/zbd-sparkles-light.png';
 
 // Constants
-import { DARK_THEME } from '../constants/themes';
 import { AFFILIATE_ROUTE } from '../constants/routes';
-import { spacing, colors, typo } from '../theme';
+import { DARK_THEME } from '../constants/themes';
+import { colors, spacing, typo } from '../theme';
 
 // Hooks
-import { useScreen } from '../hooks/useScreen';
 import { SETTINGS_AFFILIATE_WRAPPER_ID } from '../constants/tests';
+import { useScreen } from '../hooks/useScreen';
 
 // Selectors
 import { selectTheme } from '../selectors/theme';
@@ -28,9 +28,9 @@ import { selectTheme } from '../selectors/theme';
 import { useAds } from '../hooks/query/useAds';
 
 // Components
+import { AnimatedTouchable } from './animated-touchable';
 import { Button } from './atoms/button';
 import { PrimaryLabel } from './atoms/styled-atoms/styled';
-import { AnimatedTouchable } from './animated-touchable';
 
 // Types
 import { ButtonTypes } from '../types/components/atoms/button';
@@ -44,7 +44,8 @@ type Props = {
 
 const Container = styled.View`
   border-radius: ${spacing.base}px;
-  background-color: ${({ theme }) => (theme.type === DARK_THEME ? theme.colors.background7 : colors.white)};
+  background-color: ${({ theme }) =>
+    theme.type === DARK_THEME ? theme.colors.background7 : colors.white};
   padding: ${spacing.base * 3}px;
 `;
 
@@ -115,11 +116,14 @@ export const ReferralBannerTwo = ({ addon, pressable, buttonCta, styles }: Props
           </TitleInnerWrapper>
           <Title>with Benefits</Title>
         </View>
-        <ImageTwo source={friendsBanner} style={{ width: friendsBannerWidth, height: friendsBannerWidth / 1.526 }} />
+        <ImageTwo
+          source={friendsBanner}
+          style={{ width: friendsBannerWidth, height: friendsBannerWidth / 1.526 }}
+        />
       </TitleWrapper>
       <Description>
-        Get a <DescriptionBold>20% match</DescriptionBold> of your friends earnings! Invite 5 friends and get a{' '}
-        <DescriptionBold>30% match</DescriptionBold>!
+        Get a <DescriptionBold>20% match</DescriptionBold> of your friends earnings! Invite 5
+        friends and get a <DescriptionBold>30% match</DescriptionBold>!
       </Description>
       {adsConfig?.fwb_banner_img && (
         <FwbBannerImage
@@ -131,7 +135,7 @@ export const ReferralBannerTwo = ({ addon, pressable, buttonCta, styles }: Props
         <Button
           type={ButtonTypes.MAGIC_BLUE_BUTTON}
           wrapperStyles={{ marginTop: spacing.base * 2.5 }}
-          label="Invite friends"
+          label='Invite friends'
           onPress={handleNavigateAffiliate}
         />
       )}

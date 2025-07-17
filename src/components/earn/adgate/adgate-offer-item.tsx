@@ -1,7 +1,7 @@
+import FastImage from '@d11/react-native-fast-image';
+import numeral from 'numeral';
 import React, { useCallback, useState } from 'react';
 import styled from 'styled-components/native';
-import FastImage from 'react-native-fast-image';
-import numeral from 'numeral';
 
 // Components
 import { AnimatedTouchable } from '../../animated-touchable';
@@ -9,10 +9,10 @@ import { PrimaryLabel } from '../../atoms/styled-atoms/styled';
 import { Icon } from '../../icon';
 
 // Constants
-import { colors, spacing, typo } from '../../../theme';
+import { ADGATE_SCREEN_SWITCH_OPTIONS } from '../../../constants/adgate';
 import { ICONS, REMIX } from '../../../constants/icons';
 import { ADGATE_OFFER_ROUTE } from '../../../constants/routes';
-import { ADGATE_SCREEN_SWITCH_OPTIONS } from '../../../constants/adgate';
+import { colors, spacing, typo } from '../../../theme';
 
 // Utils
 import { navigate } from '../../../router/navigation-service';
@@ -21,8 +21,8 @@ import { addPlural } from '../../../utils/string';
 
 // Assets
 import placeholderImage from '../../../assets/images/earn/bitlabs-survey-box.png';
-import coin from '../../../assets/images/earn/survey-coin.png';
 import promotional from '../../../assets/images/earn/promotional.png';
+import coin from '../../../assets/images/earn/survey-coin.png';
 
 // Types
 import { AdgateOffer } from '../../../types/earn/adgate';
@@ -170,10 +170,12 @@ export const AdgateOfferItem = ({
             {item.anchor}
           </Title>
         )}
-        {!!item.description && <Description numberOfLines={titleRows === 2 ? 2 : 3}>{item.description}</Description>}
+        {!!item.description && (
+          <Description numberOfLines={titleRows === 2 ? 2 : 3}>{item.description}</Description>
+        )}
       </OfferLabelWrapper>
     ),
-    [titleRows, item.anchor]
+    [titleRows, item.anchor],
   );
 
   const onPressHandler = () => {

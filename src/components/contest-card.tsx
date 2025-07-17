@@ -1,30 +1,30 @@
+import FastImage from '@d11/react-native-fast-image';
 import React from 'react';
-import styled from 'styled-components/native';
-import FastImage from 'react-native-fast-image';
 import { Linking } from 'react-native';
+import styled from 'styled-components/native';
 
 // Hooks
-import { useZbdOffersMonthlyContest } from '../hooks/query/useZbdOffersMonthlyContest';
 import { useAds } from '../hooks/query/useAds';
+import { useZbdOffersMonthlyContest } from '../hooks/query/useZbdOffersMonthlyContest';
 
 // Constants
-import { spacing, vars, typo, colors } from '../theme';
 import { ZBD_WEB_CONTESTS } from '../constants/app-links';
+import { colors, spacing, typo, vars } from '../theme';
 
 // Utils
 import { formatFiatNoDecimals, formatSats } from '../utils/amounts';
 import { invalidateContestQueries } from '../utils/contests';
 
 // Assets
-import sparkle from '../assets/images/sparkle.png';
-import moneyBag from '../assets/images/money-bag.png';
-import stacks from '../assets/images/stacks.png';
 import bitcoinSideways from '../assets/images/bitcoin-sideways.png';
+import moneyBag from '../assets/images/money-bag.png';
+import sparkle from '../assets/images/sparkle.png';
+import stacks from '../assets/images/stacks.png';
 
 // Components
-import { TimeLeftCard } from './time-left-card';
 import { Button } from './atoms/button';
 import { PrimaryLabel } from './atoms/styled-atoms/styled';
+import { TimeLeftCard } from './time-left-card';
 
 // Types
 import { ButtonTypes } from '../types/components/atoms/button';
@@ -198,8 +198,8 @@ export const ContestCard = ({ displayedInHomePage = false }: { displayedInHomePa
         <TimeLeftCardWrapper
           endDate={contestDeadline}
           onFinish={invalidateContestQueries}
-          prefixText="Next draw in "
-          suffixText=""
+          prefixText='Next draw in '
+          suffixText=''
           icon={<BitcoinSideways source={bitcoinSideways} />}
           style={{ backgroundColor: colors.yellow3, right: null }}
           textColor={colors.blackBlue}
@@ -218,7 +218,11 @@ export const ContestCard = ({ displayedInHomePage = false }: { displayedInHomePa
         </PrizeTitleContainer>
         <PrizeSmallDescription>Your entries: {numberOfEntries}</PrizeSmallDescription>
       </PrizeContainer>
-      <Button type={ButtonTypes.MAGIC_BLUE_BUTTON} label="Enter now + get 5 free sats!" onPress={onButtonPress} />
+      <Button
+        type={ButtonTypes.MAGIC_BLUE_BUTTON}
+        label='Enter now + get 5 free sats!'
+        onPress={onButtonPress}
+      />
       <ProgressContainer>
         <ProgressBarFill fillPercent={percentageCompleted} />
         <MultiplierBadge>
@@ -228,8 +232,9 @@ export const ContestCard = ({ displayedInHomePage = false }: { displayedInHomePa
       <ProgressText>
         {nextMultiplier ? (
           <>
-            Earn <ProgressTextBold>{formatSats(String(neededSatsForNextMultiplier))}</ProgressTextBold> more sats to{' '}
-            <ProgressTextBold>{nextMultiplier}x your entries</ProgressTextBold>
+            Earn{' '}
+            <ProgressTextBold>{formatSats(String(neededSatsForNextMultiplier))}</ProgressTextBold>{' '}
+            more sats to <ProgressTextBold>{nextMultiplier}x your entries</ProgressTextBold>
           </>
         ) : (
           <>

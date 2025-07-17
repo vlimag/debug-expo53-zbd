@@ -1,7 +1,7 @@
 import styled, { css } from 'styled-components/native';
 
 // Constants
-import FastImage from 'react-native-fast-image';
+import FastImage from '@d11/react-native-fast-image';
 import { spacing, typo } from '../../theme';
 
 // Components
@@ -13,7 +13,12 @@ export const CardTextWrapper = styled.View`
   flex-direction: row;
 `;
 
-export const CardText = styled.Text<{ $small?: boolean; $bold: boolean; $noMargin: boolean; $italic: boolean }>`
+export const CardText = styled.Text<{
+  $small?: boolean;
+  $bold: boolean;
+  $noMargin: boolean;
+  $italic: boolean;
+}>`
   color: ${({ theme }) => theme.colors.textPrimary};
   font-size: ${typo.size.medium}px;
   font-family: ${typo.main.regular};

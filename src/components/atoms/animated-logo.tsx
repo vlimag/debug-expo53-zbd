@@ -1,7 +1,7 @@
-import { StyleProp } from 'react-native';
-import { useSpring, animated, config } from '@react-spring/native';
+import FastImage, { ImageStyle, Source } from '@d11/react-native-fast-image';
+import { animated, config, useSpring } from '@react-spring/native';
 import React, { memo, useEffect, useMemo, useState } from 'react';
-import FastImage, { ImageStyle, Source } from 'react-native-fast-image';
+import { StyleProp } from 'react-native';
 import { useTheme } from 'styled-components';
 
 // Constants
@@ -14,11 +14,19 @@ type AnimatedLogoProps = {
   assetStyle: StyleProp<ImageStyle>;
 };
 
-const AnimatedLogoComponent = ({ startAnimation, assetDark, assetLight, assetStyle }: AnimatedLogoProps) => {
+const AnimatedLogoComponent = ({
+  startAnimation,
+  assetDark,
+  assetLight,
+  assetStyle,
+}: AnimatedLogoProps) => {
   const theme = useTheme();
   const [animationStep, setAnimationStep] = useState(0);
 
-  const logoSource = useMemo(() => (theme.type === DARK_THEME ? assetDark : assetLight), [theme.type]);
+  const logoSource = useMemo(
+    () => (theme.type === DARK_THEME ? assetDark : assetLight),
+    [theme.type],
+  );
 
   useEffect(() => {
     if (startAnimation) setAnimationStep(1);
@@ -42,7 +50,7 @@ const AnimatedLogoComponent = ({ startAnimation, assetDark, assetLight, assetSty
       config: { duration: 2000 },
       reset: true,
     }),
-    []
+    [],
   );
 
   const logoAnimationTwo = useMemo(
@@ -60,11 +68,15 @@ const AnimatedLogoComponent = ({ startAnimation, assetDark, assetLight, assetSty
         setTimeout(() => setAnimationStep(1), 3000);
       },
     }),
-    []
+    [],
   );
 
   const logoStyle = useSpring(
-    animationStep === 0 ? { rotate: 0, scale: 1 } : animationStep === 1 ? logoAnimationOne : logoAnimationTwo
+    animationStep === 0
+      ? { rotate: 0, scale: 1 }
+      : animationStep === 1
+      ? logoAnimationOne
+      : logoAnimationTwo,
   );
 
   const viewStyleMemo = useMemo(
@@ -76,7 +88,7 @@ const AnimatedLogoComponent = ({ startAnimation, assetDark, assetLight, assetSty
         { scale: logoStyle.scale },
       ],
     }),
-    [logoStyle]
+    [logoStyle],
   );
 
   return (

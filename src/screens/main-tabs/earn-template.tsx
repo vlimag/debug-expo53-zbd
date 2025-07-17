@@ -5,61 +5,61 @@
  * permission of Zebedee, Inc. and its affiliates.
  */
 
-import React, { useEffect, useState, useCallback, useMemo, memo } from 'react';
-import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
+import FastImage from '@d11/react-native-fast-image';
+import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { Platform, ScrollView, View } from 'react-native';
-import { useSelector } from 'react-redux';
-import styled from 'styled-components/native';
-import { css } from 'styled-components';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
-import FastImage from 'react-native-fast-image';
+import { useSelector } from 'react-redux';
+import { css } from 'styled-components';
+import styled from 'styled-components/native';
 
 // Components & Containers
-import { NavBarContainer } from '../../containers/nav-bar';
-import { ScreenWrapperContainer } from '../../containers/screenWrapper';
-import { RedirectionContainer } from '../../containers/redirection';
 import { TopPadding, topPaddingSize } from '../../components/atoms/top-padding';
-import { EarnAdsComponent } from '../../components/earn/handle-earn-cards';
-import { EarnUnavailable } from '../../components/earn/earn-unavailable';
 import { CoinLoader } from '../../components/common/coin-loader';
 import { ZBDTapeFooter } from '../../components/common/zbd-tape-footer';
+import { AppLovinMrecBanner } from '../../components/earn/applovin/applovin-mrec-banner';
+import { EarnUnavailable } from '../../components/earn/earn-unavailable';
+import { EarnAdsComponent } from '../../components/earn/handle-earn-cards';
+import { FeaturedCarousel } from '../../components/gaming/featured-carousel';
+import { RefreshControlWrapper } from '../../components/refresh-control';
 import { ServiceInterruption } from '../../components/service-interruption';
 import { Spacer } from '../../components/spacer';
-import { RefreshControlWrapper } from '../../components/refresh-control';
-import { AppLovinMrecBanner } from '../../components/earn/applovin/applovin-mrec-banner';
-import { FeaturedCarousel } from '../../components/gaming/featured-carousel';
+import { NavBarContainer } from '../../containers/nav-bar';
+import { RedirectionContainer } from '../../containers/redirection';
+import { ScreenWrapperContainer } from '../../containers/screenWrapper';
 
 // Utils
 import { openProfile } from '../../router/navigation-service';
 import { getFeaturedByZbdCacheKey } from '../../utils/cache';
 
 // Hooks
-import { useDeepLinking } from '../../hooks/earn-screen/useDeepLinking';
 import { useAdsAndPreferences } from '../../hooks/earn-screen/useAdsAndPreferences';
+import { useDeepLinking } from '../../hooks/earn-screen/useDeepLinking';
 import { useOnboardingQuest } from '../../hooks/query/useOnboardingQuest';
 import { useAppDispatch } from '../../hooks/redux';
 
 // Selectors
-import { selectTheme } from '../../selectors/theme';
-import { selectFeaturedEarnGames, selectGames } from '../../selectors/games';
 import { selectFingerpringData } from '../../selectors/fingerprint';
+import { selectFeaturedEarnGames, selectGames } from '../../selectors/games';
+import { selectTheme } from '../../selectors/theme';
 
 // Constants
+import { CONFIG_ENV } from '../../config/env';
+import { BLOG_CACHE_KEY, EARN_ADS_CACHE_KEY } from '../../constants/cache';
+import { isAndroid, isIOS } from '../../constants/is-platform';
 import { Z_TITLE } from '../../constants/navigation';
 import { PLATFORM_ANDROID } from '../../constants/platform';
 import { DARK_THEME } from '../../constants/themes';
-import { BLOG_CACHE_KEY, EARN_ADS_CACHE_KEY } from '../../constants/cache';
-import { isAndroid, isIOS } from '../../constants/is-platform';
-import { CONFIG_ENV } from '../../config/env';
 import { colors, spacing } from '../../theme';
 
 // Hooks
-import { useScreen } from '../../hooks/useScreen';
 import { EarnTab } from '../../constants/earn';
+import { useScreen } from '../../hooks/useScreen';
 
 // Actions
-import { fetchFeaturedEarnGames } from '../../actions/games';
 import { fetchWallet } from '../../actions/fetch-wallet';
+import { fetchFeaturedEarnGames } from '../../actions/games';
 
 // Services
 import CacheService from '../../services/cache';
@@ -91,7 +91,10 @@ const LoaderWrapper = styled(Animated.View)<{ $screenHeight: number }>`
   min-height: ${({ $screenHeight }) => $screenHeight - 400}px;
 `;
 
-const SvgTopWrapper = styled.View<{ $errorFetchingGames?: boolean; $errorFetchingAdsConfig: boolean }>`
+const SvgTopWrapper = styled.View<{
+  $errorFetchingGames?: boolean;
+  $errorFetchingAdsConfig: boolean;
+}>`
   ${({ $errorFetchingGames, theme }) =>
     !$errorFetchingGames &&
     css`
@@ -161,7 +164,11 @@ const RenderBannerAd = ({ tab, key }: { tab: EarnTab; key: number }) => {
   return (
     <AppLovinMrecBanner
       key={`${tab}-banner-${key}`}
-      wrapperStyle={{ marginTop: spacing.base * 2, marginHorizontal: spacing.base * 3, width: 'auto' }}
+      wrapperStyle={{
+        marginTop: spacing.base * 2,
+        marginHorizontal: spacing.base * 3,
+        width: 'auto',
+      }}
     />
   );
 };
@@ -226,7 +233,9 @@ export const EarnTemplate = memo((props: Props) => {
         await Promise.all([
           CacheService.invalidateCache(EARN_ADS_CACHE_KEY),
           CacheService.invalidateCache(BLOG_CACHE_KEY),
-          CacheService.invalidateCache(getFeaturedByZbdCacheKey(CONFIG_ENV.HUB_DB_DISCOVER_BITCOIN_GAMES_ID)),
+          CacheService.invalidateCache(
+            getFeaturedByZbdCacheKey(CONFIG_ENV.HUB_DB_DISCOVER_BITCOIN_GAMES_ID),
+          ),
         ]);
         break;
       }
@@ -263,7 +272,7 @@ export const EarnTemplate = memo((props: Props) => {
       leftIconOnPress: profileImageOnPress,
       leftIconColor: theme.colors.navbarIcon,
     }),
-    [theme]
+    [theme],
   );
 
   const showFooter = useMemo(() => {
@@ -289,7 +298,9 @@ export const EarnTemplate = memo((props: Props) => {
       // if we're stil loading onboarding quests
       !isLoadingOnboardingQuests &&
       !isAdsLoading &&
-      (adsError ? carouselReady && (tab === EarnTab.GAMES ? !!blog || !!blogError : true) : !!adsConfig),
+      (adsError
+        ? carouselReady && (tab === EarnTab.GAMES ? !!blog || !!blogError : true)
+        : !!adsConfig),
     [
       carouselReady,
       adsError,
@@ -300,7 +311,7 @@ export const EarnTemplate = memo((props: Props) => {
       blog,
       isAdsLoading,
       adsConfig,
-    ]
+    ],
   );
 
   const renderCoin = useCallback(() => {
@@ -318,36 +329,36 @@ export const EarnTemplate = memo((props: Props) => {
         <ZBDTapeFooter />
       </FooterWrapper>
     ),
-    []
+    [],
   );
 
   const BottomFooter = useCallback(
     () => (
       <SvgBottomWrapper>
         {!featuredEarnError && (
-          <SvgBottom height={100} width={screenHeight} viewBox="0 0 1440 320">
+          <SvgBottom height={100} width={screenHeight} viewBox='0 0 1440 320'>
             <Path
               fill={theme.type === DARK_THEME ? theme.colors.background7 : colors.white}
-              d="M0,160L1440,256L1440,0L0,0Z"
+              d='M0,160L1440,256L1440,0L0,0Z'
             />
           </SvgBottom>
         )}
         <FooterLines />
       </SvgBottomWrapper>
     ),
-    [theme, featuredEarnError]
+    [theme, featuredEarnError],
   );
 
   const TopSVGWaves = useCallback(
     () => (
-      <SvgTop height={200} width={screenHeight} viewBox="0 0 1440 320">
+      <SvgTop height={200} width={screenHeight} viewBox='0 0 1440 320'>
         <Path
           fill={theme.colors.background}
-          d="M0,128L80,149.3C160,171,320,213,480,208C640,203,800,149,960,138.7C1120,128,1280,160,1360,176L1440,192L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z"
+          d='M0,128L80,149.3C160,171,320,213,480,208C640,203,800,149,960,138.7C1120,128,1280,160,1360,176L1440,192L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z'
         />
       </SvgTop>
     ),
-    [theme]
+    [theme],
   );
 
   const setReady = useCallback(() => setCarouselReady(true), []);
@@ -408,7 +419,11 @@ export const EarnTemplate = memo((props: Props) => {
 
   return (
     <ScreenWrapperContainer noBottom testID={props.testId} accessibilityLabel={props.testId}>
-      <NavBarContainer showActivityButton navbarWrapperStyles={navbarWrapperStyles} {...navbarProps} />
+      <NavBarContainer
+        showActivityButton
+        navbarWrapperStyles={navbarWrapperStyles}
+        {...navbarProps}
+      />
       <TopPadding />
       {isDummyFingerprint && <ServiceInterruption />}
       <ScrollView
@@ -425,7 +440,11 @@ export const EarnTemplate = memo((props: Props) => {
           showingFullPageRetryCta={showingFullPageRetryCta}
         >
           {showingFullPageRetryCta ? (
-            <EarnUnavailable noFeaturesLoaded retryButton onRetry={invalidateFingerprintAndRefetchAdsConfig} />
+            <EarnUnavailable
+              noFeaturesLoaded
+              retryButton
+              onRetry={invalidateFingerprintAndRefetchAdsConfig}
+            />
           ) : (
             <>
               {renderCoin()}

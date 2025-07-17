@@ -1,17 +1,17 @@
+import FastImage from '@d11/react-native-fast-image';
 import React, { useMemo } from 'react';
 import styled from 'styled-components/native';
-import FastImage from 'react-native-fast-image';
 
 // Components
-import { PayoutInfo } from './payout-info';
 import { BoldLabel, PrimaryLabel } from '../../atoms/styled-atoms/styled';
+import { PayoutInfo } from './payout-info';
 
 // Utils
 import { formatSats } from '../../../utils/amounts';
 
 // Constants
-import { colors, spacing } from '../../../theme';
 import { LIGHT_THEME } from '../../../constants/themes';
+import { colors, spacing } from '../../../theme';
 
 // Assets
 import bitcoinSideways from '../../../assets/images/bitcoin-sideways.png';
@@ -143,7 +143,10 @@ type OfferEventsListProps = {
 };
 
 export const OfferEventsList: React.FC<OfferEventsListProps> = ({ events = [] }) => {
-  const hasSequence = useMemo(() => events.some((evt) => typeof evt.sequenceNumber === 'number'), [events]);
+  const hasSequence = useMemo(
+    () => events.some((evt) => typeof evt.sequenceNumber === 'number'),
+    [events],
+  );
 
   const sortedEvents = useMemo(() => {
     if (!hasSequence) return events;

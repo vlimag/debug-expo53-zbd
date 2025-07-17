@@ -1,20 +1,20 @@
+import FastImage from '@d11/react-native-fast-image';
 import React from 'react';
-import styled from 'styled-components/native';
-import FastImage from 'react-native-fast-image';
 import { View } from 'react-native';
+import styled from 'styled-components/native';
 
 // Constants
 import { RESIZE_CONTAIN } from '../constants/image';
 import { spacing, typo, vars } from '../theme';
 
 // Hooks
-import { useScreen } from '../hooks/useScreen';
 import { OFFERS_ACTIVITY_ROUTE } from '../constants/routes';
+import { useScreen } from '../hooks/useScreen';
 
 // Components
+import { AnimatedTouchable } from './animated-touchable';
 import { BoldLabel } from './atoms/styled-atoms/styled';
 import { ActivityButton } from './nav-bar/activity';
-import { AnimatedTouchable } from './animated-touchable';
 
 // Assets
 import btcHearts from '../assets/images/btc-hearts.png';

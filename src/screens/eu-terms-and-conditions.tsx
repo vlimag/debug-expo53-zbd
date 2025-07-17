@@ -4,29 +4,29 @@
  * ZEBEDEE Wallet can not be copied and/or distributed without the express
  * permission of Zebedee, Inc. and its affiliates.
  */
-import React, { useCallback, useState, useEffect } from 'react';
+import FastImage from '@d11/react-native-fast-image';
+import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
-import styled from 'styled-components/native';
 import { useSelector } from 'react-redux';
-import FastImage from 'react-native-fast-image';
 import { useTheme } from 'styled-components';
+import styled from 'styled-components/native';
 
 // Components
-import { ScreenWrapperContainer } from '../containers/screenWrapper';
-import { TopPadding } from '../components/atoms/top-padding';
-import { PrimaryLabel } from '../components/atoms/styled-atoms/styled';
 import { Button } from '../components/atoms/button';
+import { PrimaryLabel } from '../components/atoms/styled-atoms/styled';
+import { TopPadding } from '../components/atoms/top-padding';
 import { Icon } from '../components/icon';
+import { ScreenWrapperContainer } from '../containers/screenWrapper';
 
 // Constants
-import { colors, spacing, typo, vars } from '../theme';
-import { navigate } from '../router/navigation-service';
-import { WEB_VIEW_ROUTE, HOME_ROUTE } from '../constants/routes';
-import { TERMS_AND_CONDITIONS_BTN_ID } from '../constants/tests';
 import { PRIMARY_BUTTON, TRANSPARENT_BUTTON } from '../constants/buttons';
-import { ICONS } from '../constants/icons';
 import { DISCLOSURES_LINKS_MAP } from '../constants/compliance';
+import { ICONS } from '../constants/icons';
 import { RESIZE_CONTAIN } from '../constants/image';
+import { HOME_ROUTE, WEB_VIEW_ROUTE } from '../constants/routes';
+import { TERMS_AND_CONDITIONS_BTN_ID } from '../constants/tests';
+import { navigate } from '../router/navigation-service';
+import { colors, spacing, typo, vars } from '../theme';
 
 // Hooks
 import { useAppDispatch } from '../hooks/redux';
@@ -35,17 +35,17 @@ import { useAppDispatch } from '../hooks/redux';
 import { setHasDeclinedEuTerms, submitDisclosureAgreements } from '../actions/compliance';
 
 // Utils
-import { toastError } from '../utils/toast';
 import { filterAuthDisclosureIds, setEuTermsDeclined } from '../utils/compliance';
+import { toastError } from '../utils/toast';
 
 // Selectors
-import { selectIsFetchingDisclosures } from '../selectors/compliance';
 import { selectAccountJurisdictionId, selectOutstandingDisclosures } from '../selectors/account';
+import { selectIsFetchingDisclosures } from '../selectors/compliance';
 
 // Assets
 import btcSparkleWarning from '../assets/images/btc-sparkle-warning.png';
-import { formatDateToString } from '../utils/datetime';
 import { useAndroidBackButton } from '../hooks/useAndroidBackButton';
+import { formatDateToString } from '../utils/datetime';
 
 // Analytics
 import { trackOutstandingTerms } from '../analytics/mixpanel/events';
@@ -170,7 +170,8 @@ export const AuthTermsAndConditionsScreen = () => {
       <WarningTitle>Warning!</WarningTitle>
       <WarningTextBold>{`You must accept the new terms and\nconditions${handleDeadlineDate()}`}</WarningTextBold>
       <WarningText>
-        If you don't accept, your account will be closed, and funds will only be accessible via customer support.
+        If you don't accept, your account will be closed, and funds will only be accessible via
+        customer support.
         {'\n\n'}
         If you decline, please remove your funds{handleDeadlineDate()}.
       </WarningText>
@@ -191,7 +192,7 @@ export const AuthTermsAndConditionsScreen = () => {
         {isDeclined ? renderWarningContent() : renderNormalContent()}
         <InnerWrapper>
           {isFetchingDisclosures ? (
-            <ActivityIndicator size="large" color={colors.blackBlue} />
+            <ActivityIndicator size='large' color={colors.blackBlue} />
           ) : (
             <>
               <View>
@@ -211,21 +212,21 @@ export const AuthTermsAndConditionsScreen = () => {
               </View>
               <View>
                 <BottomDesc>
-                  By tapping 'Agree', you are acknowledging that you have reviewed and are accepting the above
-                  documents.
+                  By tapping 'Agree', you are acknowledging that you have reviewed and are accepting
+                  the above documents.
                 </BottomDesc>
                 <Button
                   type={PRIMARY_BUTTON}
                   testID={TERMS_AND_CONDITIONS_BTN_ID}
                   accessibilityLabel={TERMS_AND_CONDITIONS_BTN_ID}
-                  label="Agree"
+                  label='Agree'
                   isLoading={isSubmitting || !disclosureIds}
                   onPress={handleAgree}
                   style={{ marginBottom: spacing.base }}
                 />
                 <Button
                   type={TRANSPARENT_BUTTON}
-                  label="Decline"
+                  label='Decline'
                   onPress={handleDecline}
                   labelStyles={{ color: theme.colors.textPrimary }}
                 />

@@ -4,35 +4,35 @@
  * ZEBEDEE Wallet can not be copied and/or distributed without the express
  * permission of Zebedee, Inc. and its affiliates.
  */
-import React, { useState, useCallback } from 'react';
+import FastImage from '@d11/react-native-fast-image';
+import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
-import styled, { useTheme } from 'styled-components/native';
-import FastImage from 'react-native-fast-image';
 import { useSelector } from 'react-redux';
+import styled, { useTheme } from 'styled-components/native';
 
 // Components
-import { ScreenWrapperContainer } from '../containers/screenWrapper';
-import { BoldLabel, PrimaryLabel } from '../components/atoms/styled-atoms/styled';
 import { Button } from '../components/atoms/button';
+import { BoldLabel, PrimaryLabel } from '../components/atoms/styled-atoms/styled';
 import { TopPadding } from '../components/atoms/top-padding';
-import { NavBarContainer } from '../containers/nav-bar';
 import IdVerificationButton from '../components/id-verification-button';
+import { NavBarContainer } from '../containers/nav-bar';
+import { ScreenWrapperContainer } from '../containers/screenWrapper';
 
 // Constants
-import { spacing, typo } from '../theme';
-import { goBack, navigate } from '../router/navigation-service';
-import { HOME_ROUTE } from '../constants/routes';
 import { PRIMARY_BUTTON, TRANSPARENT_BUTTON } from '../constants/buttons';
-import { RESIZE_CONTAIN } from '../constants/image';
-import { PASS_KYC_SCREEN } from '../constants/id-verification';
 import { ICONS } from '../constants/icons';
+import { PASS_KYC_SCREEN } from '../constants/id-verification';
+import { RESIZE_CONTAIN } from '../constants/image';
+import { HOME_ROUTE } from '../constants/routes';
+import { goBack, navigate } from '../router/navigation-service';
+import { spacing, typo } from '../theme';
 
 // Utils
 import { toastInfo, toastSuccess } from '../utils/toast';
 
 // Actions
-import { fetchUser } from '../actions/user';
 import { fetchIdVerificationStatus } from '../actions/id-verification';
+import { fetchUser } from '../actions/user';
 
 // Hooks
 import { useAppDispatch } from '../hooks/redux';
@@ -41,8 +41,8 @@ import { useAppDispatch } from '../hooks/redux';
 import { selectIdVerified, selectUserFullname } from '../selectors/account';
 
 // Assets
-import btcSparkle from '../assets/images/btc-sparkle.png';
 import btcSparkleWarning from '../assets/images/btc-sparkle-warning.png';
+import btcSparkle from '../assets/images/btc-sparkle.png';
 
 const Wrapper = styled.ScrollView`
   background-color: ${({ theme }) => theme.colors.background};
@@ -192,7 +192,7 @@ export const EuWelcomeCarouselScreen = () => {
     navigate(HOME_ROUTE);
 
     toastSuccess(
-      'Your verification is now in progress. We will notify you shortly in the app and over email. You may still use the app while verification is processing.'
+      'Your verification is now in progress. We will notify you shortly in the app and over email. You may still use the app while verification is processing.',
     );
   };
 
@@ -220,9 +220,15 @@ export const EuWelcomeCarouselScreen = () => {
 
   return (
     <ScreenWrapperContainer bgColor={theme.colors.background}>
-      <NavBarContainer leftIconOnPress={handleGoBack} title="Back" leftIconName={ICONS.ARROW_LEFT} />
+      <NavBarContainer
+        leftIconOnPress={handleGoBack}
+        title='Back'
+        leftIconName={ICONS.ARROW_LEFT}
+      />
       <TopPadding />
-      <Wrapper contentContainerStyle={{ paddingBottom: 20, flex: 1, paddingHorizontal: spacing.base }}>
+      <Wrapper
+        contentContainerStyle={{ paddingBottom: 20, flex: 1, paddingHorizontal: spacing.base }}
+      >
         {renderScreen(currentScreenData)}
       </Wrapper>
       <BottomContainer>
@@ -231,7 +237,7 @@ export const EuWelcomeCarouselScreen = () => {
             verifyMeLocation={PASS_KYC_SCREEN}
             onFinish={handleIdVerificationFinish}
             onCancel={() => toastInfo('You have cancelled the ID verification process.')}
-            label="Verify Now!"
+            label='Verify Now!'
             isDisabled={false}
             fullName={userFullName}
           />
@@ -246,7 +252,7 @@ export const EuWelcomeCarouselScreen = () => {
           <Button
             style={{ marginTop: -14 }}
             type={TRANSPARENT_BUTTON}
-            label="Verify later"
+            label='Verify later'
             onPress={handleSkip}
             labelStyles={{ color: theme.colors.textPrimary }}
           />
