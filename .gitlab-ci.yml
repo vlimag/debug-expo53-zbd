@@ -1,0 +1,4 @@
+include:
+  - project: 'zebedee/sysops/devops-pipelines'
+    file: 'pipelines/mobile_apps.yml'
+    

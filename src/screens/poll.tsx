@@ -6,7 +6,7 @@
  */
 // @flow
 import React, { useState, useEffect, useRef } from 'react';
-import Video from 'react-native-video';
+import { VideoView } from 'expo-video';
 import { useSelector } from 'react-redux';
 import { ActivityIndicator, View } from 'react-native';
 import styled from 'styled-components/native';
@@ -272,7 +272,7 @@ const AnimationWrapper = styled(Animated.View)<{ $screenWidth: number; $screenHe
   background-color: rgba(0, 0, 0, 0.9);
 `;
 
-const StyledVideo = styled(Video)`
+const StyledVideo = styled(VideoView)`
   position: absolute;
   top: 0;
   left: 0;
@@ -515,7 +515,13 @@ export const PollScreen = () => {
           entering={FadeIn.duration(600)}
           exiting={FadeOut}
         >
-          <StyledVideo source={cloudVideo} repeat={true} resizeMode="cover" />
+          <StyledVideo
+            source={cloudVideo}
+            shouldPlay
+            isLooping
+            contentFit="cover"
+            style={{ position: 'absolute', top: 0, left: 0, bottom: 0, right: 0 }}
+          />
         </AnimationWrapper>
       )}
       <TopPadding />

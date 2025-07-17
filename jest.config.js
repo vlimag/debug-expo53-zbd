@@ -1,0 +1,45 @@
+module.exports = {
+  preset: 'jest-expo',
+  testPathIgnorePatterns: ['/node_modules/', '/e2e/'],
+  transform: {
+    '^.+\\.[t|j]sx?$': 'babel-jest',
+  },
+  transformIgnorePatterns: [
+    'node_modules/(?!(jest-)?react-native|@react-native|tailwind-react-native|react-clone-referenced-element|@react-native-community|expo(nent)?|@expo(nent)?/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|native-base|@react-native-mapbox-gl/maps|react-redux|reactotron-redux)',
+  ],
+  moduleNameMapper: {
+    'styled-components': '<rootDir>/node_modules/styled-components/native/dist/styled-components.native.cjs.js',
+    '@ops/zbd-unleash-client': '<rootDir>/src/__mocks__/zbd-unleash-client.ts',
+    '@intercom/intercom-react-native': '<rootDir>/src/__mocks__/@intercom/intercom-react-native.ts',
+    'react-native-appsflyer': '<rootDir>/src/__mocks__/react-native-appsflyer.ts',
+    'reactotron-react-native': '<rootDir>/__mocks__/reactotron-react-native.js',
+    '@fingerprintjs/fingerprintjs-pro-react-native': '<rootDir>/src/__mocks__/fingerprintjs-pro-react-native.ts',
+    'react-native-tapresearch': '<rootDir>/src/__mocks__/react-native-tapresearch.ts',
+  },
+  collectCoverage: true,
+  reporters: ['default', 'jest-junit'],
+  coverageReporters: ['json', 'html', 'lcov', 'cobertura', ['text-summary']],
+  collectCoverageFrom: ['**/src/**/*.{js,jsx,ts,tsx}', '!**/node_modules/**', '!**/vendor/**'],
+  coverageThreshold: {
+    global: {
+      lines: 58,
+      branches: 35,
+      statements: 50,
+      functions: 35,
+    },
+  },
+  globals: {
+    __DEV__: true,
+    DEBUG_ZBD_API_REQUESTS: false,
+    DEBUG_ZBD_ANALYTICS_EVENTS: false,
+    IS_E2E: false,
+    TROG: '',
+    MAGNETO_NGROK_URL: '',
+    USE_LOCAL_MAGNETO: false,
+    LOCAL_IP: '',
+  },
+  workerIdleMemoryLimit: '512MB',
+  maxWorkers: '50%',
+  automock: false,
+  setupFilesAfterEnv: ['./setup-tests.js'],
+};

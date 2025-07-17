@@ -1,0 +1,13 @@
+diff --git a/node_modules/mychips-react-sdk/mychips-react-sdk.podspec b/node_modules/mychips-react-sdk/mychips-react-sdk.podspec
+index bdaf1b9..f96eec7 100644
+--- a/node_modules/mychips-react-sdk/mychips-react-sdk.podspec
++++ b/node_modules/mychips-react-sdk/mychips-react-sdk.podspec
+@@ -11,7 +11,7 @@ Pod::Spec.new do |s|
+   s.license      = package["license"]
+   s.authors      = package["author"]
+ 
+-  s.platforms    = { :ios => min_ios_version_supported }
++  s.platforms    = { :ios => 13.4 }
+   s.source       = { :git => "https://github.com/myappfree/mychips-react-sdk.git", :tag => "#{s.version}" }
+ 
+   s.source_files = "ios/**/*.{h,m,mm,swift}"

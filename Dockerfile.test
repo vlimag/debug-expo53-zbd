@@ -1,0 +1,31 @@
+FROM node:18.19.1
+
+# Node Modules Path
+ENV PATH /app/node_modules/.bin:$PATH
+
+# Working Directory
+WORKDIR /app
+
+# Copying Deps
+COPY ./package.json .
+COPY ./package-lock.json .
+COPY ./tsconfig.json .
+
+# Install Dependencies
+RUN npm install --quiet --legacy-peer-deps
+
+# Copy Files
+COPY ./src/ /app/src/
+COPY ./.jest/ /app/.jest/
+COPY ./setup-tests.js .
+COPY ./jest.config.js .
+COPY ./babel.config.js .
+COPY ./app.config.js .
+COPY ./App.tsx .
+COPY ./index.js .
+COPY ./react-native.config.js .
+COPY ./e2e/ /app/e2e/
+
+RUN rm -rf ./coverage
+RUN rm -rf ./junit.xml
+RUN npm run test

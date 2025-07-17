@@ -1,0 +1,19 @@
+coverage
+bolt11.min.ts
+e2e
+cucumber
+
+# Third Party component imported and customized
+src/components/cash-out/svg-gradient-path.ts
+src/utils/debounce.ts
+src/components/nostr/chat
+src/components/cash-out/svg-gradient-path.tsx
+
+src/components/nostr/GeyserCampaign
+src/__tests__/components/GeyserCampaign.test.ts
+dist/
+
+ios/Pods/AppLovinSDK/
+updates/
+index.ts
+src/__mocks__/async-storage.ts

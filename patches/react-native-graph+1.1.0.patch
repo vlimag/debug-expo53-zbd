@@ -1,0 +1,295 @@
+diff --git a/node_modules/react-native-graph/src/AnimatedLineGraph.tsx b/node_modules/react-native-graph/src/AnimatedLineGraph.tsx
+index bee225a..5b3f902 100644
+--- a/node_modules/react-native-graph/src/AnimatedLineGraph.tsx
++++ b/node_modules/react-native-graph/src/AnimatedLineGraph.tsx
+@@ -11,6 +11,9 @@ import Reanimated, {
+   withTiming,
+   withDelay,
+   withSpring,
++  useAnimatedStyle,
++  useAnimatedProps,
++  interpolateColor,
+ } from 'react-native-reanimated'
+ import { GestureDetector } from 'react-native-gesture-handler'
+ 
+@@ -26,6 +29,8 @@ import {
+   mix,
+   Circle,
+   Shadow,
++  Rect,
++  rotate,
+ } from '@shopify/react-native-skia'
+ 
+ import type { AnimatedLineGraphProps } from './LineGraphProps'
+@@ -71,6 +76,8 @@ export function AnimatedLineGraph({
+   verticalPadding = lineThickness,
+   TopAxisLabel,
+   BottomAxisLabel,
++  backgroundColor,
++  loading,
+   ...props
+ }: AnimatedLineGraphProps): React.ReactElement {
+   const [width, setWidth] = useState(0)
+@@ -138,6 +145,8 @@ export function AnimatedLineGraph({
+ 
+   const paths = useSharedValue<{ from?: SkPath; to?: SkPath }>({})
+   const gradientPaths = useSharedValue<{ from?: SkPath; to?: SkPath }>({})
++  const rectangleWidth = useSharedValue(0)
++
+   const commands = useSharedValue<PathCommand[]>([])
+   const [commandsChanged, setCommandsChanged] = useState(0)
+   const pointSelectedIndex = useRef<number>()
+@@ -249,12 +258,18 @@ export function AnimatedLineGraph({
+ 
+     setCommandsChanged(commandsChanged + 1)
+ 
+-    interpolateProgress.value = withSpring(1, {
+-      mass: 1,
+-      stiffness: 500,
+-      damping: 400,
+-      velocity: 0,
++    // @zbd fix mentioned here: https://github.com/margelo/react-native-graph/pull/111
++    interpolateProgress.value = 0
++    interpolateProgress.value = withTiming(1, {
++      duration: 400,
+     })
++
++    // @zbd this is to animate the graph in, its a disappearing rectngle
++    if (rectangleWidth.value === 0) {
++      rectangleWidth.value = width
++      rectangleWidth.value = withTiming(0.001, { duration: 1000 })
++    }
++
+     // eslint-disable-next-line react-hooks/exhaustive-deps
+   }, [
+     height,
+@@ -269,8 +284,28 @@ export function AnimatedLineGraph({
+     straightLine,
+     verticalPadding,
+     width,
++    rectangleWidth,
+   ])
+ 
++  const loadingValue = useSharedValue(loading ? 1 : 0)
++
++  useEffect(() => {
++    if (loading) {
++      loadingValue.value = 0
++      loadingValue.value = withRepeat(
++        withTiming(1, { duration: 800 }),
++        -1,
++        true
++      )
++    } else {
++      loadingValue.value = withTiming(0, { duration: 200 })
++    }
++  }, [loading])
++
++  const linePulseOpacity = useDerivedValue(() => {
++    return mix(loadingValue.value, 1, 0.2)
++  })
++
+   const gradientColors = useMemo(() => {
+     if (enableFadeInMask) {
+       return [
+@@ -335,6 +370,7 @@ export function AnimatedLineGraph({
+ 
+   const setFingerPoint = useCallback(
+     (fingerX: number) => {
++      if (!isActive.value) return
+       const fingerXInRange = Math.max(fingerX - horizontalPadding, 0)
+ 
+       const index = Math.round(
+@@ -353,7 +389,7 @@ export function AnimatedLineGraph({
+         pointSelectedIndex.current = pointIndex
+ 
+         if (dataPoint != null) {
+-          onPointSelected?.(dataPoint)
++          onPointSelected?.(pointIndex)
+         }
+       }
+     },
+@@ -363,6 +399,7 @@ export function AnimatedLineGraph({
+       onPointSelected,
+       pathRange.x,
+       pointsInRange,
++      isActive,
+     ]
+   )
+ 
+@@ -474,6 +511,7 @@ export function AnimatedLineGraph({
+                   style="stroke"
+                   strokeJoin="round"
+                   strokeCap="round"
++                  opacity={linePulseOpacity}
+                 >
+                   <LinearGradient
+                     start={vec(0, 0)}
+@@ -482,7 +520,21 @@ export function AnimatedLineGraph({
+                     positions={positions}
+                   />
+                 </Path>
+-
++                <Group
++                  transform={[{ rotate: 3.15 }]}
++                  origin={{
++                    x: width / 2,
++                    y: height / 2,
++                  }}
++                >
++                  <Rect
++                    x={0}
++                    y={0}
++                    height={height}
++                    width={rectangleWidth}
++                    color={backgroundColor}
++                  />
++                </Group>
+                 {shouldFillGradient && (
+                   <Path
+                     // @ts-expect-error
+@@ -496,7 +548,6 @@ export function AnimatedLineGraph({
+                   </Path>
+                 )}
+               </Group>
+-
+               {SelectionDot != null && (
+                 <SelectionDot
+                   isActive={isActive}
+diff --git a/node_modules/react-native-graph/src/CreateGraphPath.ts b/node_modules/react-native-graph/src/CreateGraphPath.ts
+index 67e9a2e..fb79069 100644
+--- a/node_modules/react-native-graph/src/CreateGraphPath.ts
++++ b/node_modules/react-native-graph/src/CreateGraphPath.ts
+@@ -212,24 +212,8 @@ function createGraphPathBase({
+     if (i === 0) path.moveTo(point.x, point.y)
+ 
+     const prev = points[i - 1]
+-    const prevPrev = points[i - 2]
+ 
+-    if (prev == null) continue
+-
+-    const p0 = prevPrev ?? prev
+-    const p1 = prev
+-    const cp1x = (2 * p0.x + p1.x) / 3
+-    const cp1y = (2 * p0.y + p1.y) / 3
+-    const cp2x = (p0.x + 2 * p1.x) / 3
+-    const cp2y = (p0.y + 2 * p1.y) / 3
+-    const cp3x = (p0.x + 4 * p1.x + point.x) / 6
+-    const cp3y = (p0.y + 4 * p1.y + point.y) / 6
+-
+-    path.cubicTo(cp1x, cp1y, cp2x, cp2y, cp3x, cp3y)
+-
+-    if (i === points.length - 1) {
+-      path.cubicTo(point.x, point.y, point.x, point.y, point.x, point.y)
+-    }
++    path.lineTo(point.x, point.y)
+   }
+ 
+   if (!shouldFillGradient) return path
+diff --git a/node_modules/react-native-graph/src/GetYForX.ts b/node_modules/react-native-graph/src/GetYForX.ts
+index d243ac7..f49af1e 100644
+--- a/node_modules/react-native-graph/src/GetYForX.ts
++++ b/node_modules/react-native-graph/src/GetYForX.ts
+@@ -1,6 +1,8 @@
+ import type { Vector, PathCommand } from '@shopify/react-native-skia'
+ import { PathVerb, vec } from '@shopify/react-native-skia'
+ 
++// @zbd changes in this file relate to: https://github.com/margelo/react-native-graph/pull/100
++
+ // code from William Candillon
+ 
+ const round = (value: number, precision = 0): number => {
+@@ -156,6 +158,56 @@ export const selectCurve = (
+   return undefined
+ }
+ 
++export const selectSegment = (
++  cmds: PathCommand[],
++  x: number
++): Cubic | { from: Vector; to: Vector } | undefined => {
++  'worklet'
++
++  // Starting point for path segments
++  let from: Vector = vec(0, 0)
++
++  for (let i = 0; i < cmds.length; i++) {
++    const cmd = cmds[i]
++    // Skip null commands, ensuring robustness
++    if (cmd == null) continue
++
++    switch (cmd[0]) {
++      case PathVerb.Move:
++        // Set the starting point for the next segment
++        from = vec(cmd[1], cmd[2])
++        break
++      case PathVerb.Line:
++        // Handle direct line segments
++        const lineTo = vec(cmd[1], cmd[2])
++        // Check if 'x' is within the horizontal span of the line segment
++        if (
++          x >= Math.min(from.x, lineTo.x) &&
++          x <= Math.max(from.x, lineTo.x)
++        ) {
++          // Return the segment as a simple line
++          return { from, to: lineTo }
++        }
++        // Update 'from' to the endpoint of the line for the next segment
++        from = lineTo
++        break
++    }
++  }
++}
++
++const linearInterpolation = (x: number, from: Vector, to: Vector): number => {
++  'worklet'
++
++  // Handles vertical lines or when 'from' and 'to' have the same x-coordinate
++  if (from.x === to.x) return from.y // Return the y-value of 'from' (or 'to') if the line is vertical
++
++  // Calculate the y-coordinate for the given x using linear interpolation
++  // (y - y1) / (x - x1) = (y2 - y1) / (x2 - x1)
++  // This equation comes from the slope formula m = (y2 - y1) / (x2 - x1),
++  // rearranged to find 'y' given 'x'.
++  return from.y + ((to.y - from.y) * (x - from.x)) / (to.x - from.x)
++}
++
+ export const getYForX = (
+   cmds: PathCommand[],
+   x: number,
+@@ -163,8 +215,7 @@ export const getYForX = (
+ ): number | undefined => {
+   'worklet'
+ 
+-  const c = selectCurve(cmds, x)
+-  if (c == null) return undefined
+-
+-  return cubicBezierYForX(x, c.from, c.c1, c.c2, c.to, precision)
++  const segment = selectSegment(cmds, x)
++  if (!segment) return undefined
++  return linearInterpolation(x, segment.from, segment.to)
+ }
+diff --git a/node_modules/react-native-graph/src/LineGraphProps.ts b/node_modules/react-native-graph/src/LineGraphProps.ts
+index 21e147f..8f37cc5 100644
+--- a/node_modules/react-native-graph/src/LineGraphProps.ts
++++ b/node_modules/react-native-graph/src/LineGraphProps.ts
+@@ -81,11 +81,18 @@ export type AnimatedLineGraphProps = BaseLineGraphProps & {
+    * Delay after which the pan gesture starts
+    */
+   panGestureDelay?: number
+-
++  /**
++   * this color is used to fade in the graph.
++   */
++  backgroundColor: string
++  /**
++   * indicate whether data is loading
++   */
++  loading: boolean
+   /**
+    * Called for each point while the user is scrubbing/panning through the graph
+    */
+-  onPointSelected?: (point: GraphPoint) => void
++  onPointSelected?: (index: number) => void
+   /**
+    * Called once the user starts scrubbing/panning through the graph
+    */

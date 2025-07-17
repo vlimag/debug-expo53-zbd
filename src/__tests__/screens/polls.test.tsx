@@ -82,7 +82,9 @@ jest.spyOn(API, 'getPollStatus').mockImplementation(() =>
 jest.setTimeout(30000);
 
 jest.mock('../../actions/mixpanel-specifics');
-jest.mock('react-native-video');
+jest.mock('expo-video', () => ({
+  VideoView: 'VideoView',
+}));
 
 jest.spyOn(analytics, 'getAdId').mockImplementation(() => 1);
 

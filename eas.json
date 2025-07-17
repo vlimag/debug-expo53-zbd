@@ -1,0 +1,155 @@
+{
+    "cli": {
+      "version": ">= 7.8.3"
+    },
+    "build": {
+      "production": {
+        "yarn": "1.22.17",
+        "channel": "production",
+        "ios": {
+          "image": "macos-sequoia-15.3-xcode-16.2",
+          "cocoapods": "1.15.2",
+          "scheme": "ZebedeeWallet"
+        },
+        "android": {
+          "resourceClass": "large",
+          "image": "ubuntu-22.04-jdk-17-ndk-r25b",
+          "credentialsSource": "remote",
+          "gradleCommand": ":app:bundleProductionRelease"
+        },
+        "env": {
+          "APP_VARIANT": "production"
+        }
+      },
+      "preview": {
+        "yarn": "1.22.17",
+        "channel": "preview",
+        "ios": {
+          "image": "macos-sequoia-15.3-xcode-16.2",
+          "cocoapods": "1.15.2",
+          "scheme": "ZebedeePreviewWallet"
+        },
+        "android": {
+          "image": "ubuntu-22.04-jdk-17-ndk-r25b",
+          "resourceClass": "large",
+          "credentialsSource": "remote",
+          "gradleCommand": ":app:bundlePreviewRelease"
+        },
+        "env": {
+          "APP_VARIANT": "preview"
+        }
+      },
+      "qa": {
+        "yarn": "1.22.17",
+        "channel": "qa",
+        "ios": {
+          "image": "macos-sequoia-15.3-xcode-16.2",
+          "cocoapods": "1.15.2",
+          "scheme": "ZebedeeQaWallet"
+        },
+        "android": {
+          "image": "ubuntu-22.04-jdk-17-ndk-r25b",
+          "resourceClass": "large",
+          "credentialsSource": "remote",
+          "gradleCommand": ":app:bundleQaRelease"
+        },
+        "env": {
+          "APP_VARIANT": "qa"
+        }
+      },
+      "dev": {
+        "cache": {
+          "disabled": true
+        },
+        "yarn": "1.22.17",
+        "channel": "dev",
+        "ios": {
+          "image": "macos-sequoia-15.3-xcode-16.2",
+          "cocoapods": "1.15.2",
+          "scheme": "ZebedeeDevWallet",
+          "fastlane": "2.201.2"
+        },
+        "android": {
+          "credentialsSource": "remote",
+          "resourceClass": "large",
+          "image": "ubuntu-22.04-jdk-17-ndk-r25b",
+          "gradleCommand": ":app:bundleDevRelease"
+        },
+        "env": {
+          "APP_VARIANT": "dev"
+        }
+      }
+    },
+    "submit": {
+      "production": {
+        "android": {
+          "applicationId": "io.zebedee.wallet",
+          "track": "internal",
+          "releaseStatus": "draft",
+          "serviceAccountKeyPath": "./zbd-pipeline-gcp-service.json"
+        },
+        "ios": {
+          "sku": "zebedee-wallet-ios",
+          "appleTeamId": "A6292NA9TR",
+          "ascApiKeyPath": "ios-key.p8",
+          "ascApiKeyId": "5H67K29B34",
+          "ascApiKeyIssuerId": "89dd7b35-5b04-4138-9713-f45b0574a39e",
+          "appleId": "daniel.mcgrane@zebedee.io",
+          "ascAppId": "1605810075",
+          "bundleIdentifier": "io.zebedee.wallet"
+        }
+      },
+      "preview": {
+        "android": {
+          "applicationId": "io.zebedee.preview.wallet",
+          "track": "internal",
+          "releaseStatus": "draft",
+          "serviceAccountKeyPath": "./zbd-pipeline-gcp-service.json"
+        },
+        "ios": {
+          "sku": "ZBD-DEMO-01-18-2022",
+          "ascAppId": "1605810075",
+          "appleId": "daniel.mcgrane@zebedee.io",
+          "ascApiKeyPath": "ios-key.p8",
+          "ascApiKeyIssuerId": "89dd7b35-5b04-4138-9713-f45b0574a39e",
+          "ascApiKeyId": "5H67K29B34",
+          "appleTeamId": "A6292NA9TR",
+          "bundleIdentifier": "io.zebedee.preview.wallet"
+        }
+      },
+      "qa": {
+        "android": {
+          "applicationId": "io.zebedee.qa.wallet",
+          "track": "internal",
+          "releaseStatus": "draft",
+          "serviceAccountKeyPath": "./zbd-pipeline-gcp-service.json"
+        },
+        "ios": {
+          "ascAppId": "1605810075",
+          "appleId": "daniel.mcgrane@zebedee.io",
+          "ascApiKeyPath": "ios-key.p8",
+          "ascApiKeyIssuerId": "89dd7b35-5b04-4138-9713-f45b0574a39e",
+          "ascApiKeyId": "5H67K29B34",
+          "appleTeamId": "A6292NA9TR",
+          "bundleIdentifier": "io.zebedee.qa.wallet"
+        }
+      },
+      "dev": {
+        "android": {
+          "applicationId": "io.zebedee.dev.wallet",
+          "track": "internal",
+          "releaseStatus": "draft"
+        },
+        "ios": {
+          "ascAppId": "1605810075",
+          "appleId": "daniel.mcgrane@zebedee.io",
+          "ascApiKeyPath": "ios-key.p8",
+          "ascApiKeyIssuerId": "89dd7b35-5b04-4138-9713-f45b0574a39e",
+          "ascApiKeyId": "5H67K29B34",
+          "appleTeamId": "A6292NA9TR",
+          "bundleIdentifier": "io.zebedee.dev.wallet"
+        }
+      }
+    }
+  }
+  
