@@ -96,6 +96,16 @@ export default {
       appVersion: packageInfo.version,
       unleashProxyUrl: `${BASE_URL}/unleash/proxy`,
     },
-    plugins: ['expo-font'],
+    plugins: [
+      'expo-font',
+      [
+        '@sentry/react-native/expo',
+        {
+          url: 'https://sentry.io/',
+          project: 'zbd-app-react-native',
+          organization: 'zebedeeio',
+        },
+      ],
+    ],
   },
 };

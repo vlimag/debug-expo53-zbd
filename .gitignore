@@ -42,3 +42,4 @@ yarn-error.*
 app-example
 
 /ios/AppLovinQualityServiceSetup-ios.rb
+.env.local
