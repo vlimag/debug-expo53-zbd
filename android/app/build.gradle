@@ -99,7 +99,7 @@ android {
         multiDexEnabled true
 
         applicationId 'io.zebedee.wallet'
-        minSdkVersion rootProject.ext.minSdkVersion
+        minSdkVersion 25
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0.0"
@@ -175,6 +175,10 @@ configurations.all {
     exclude group: 'com.android.support', module: 'support-compat'
     exclude group: 'com.android.support', module: 'support-v4'
     exclude group: 'com.android.support', module: 'support-annotations'
+    
+    // Fix TensorFlow Lite namespace conflicts
+    exclude group: 'org.tensorflow', module: 'tensorflow-lite-api'
+    exclude group: 'org.tensorflow', module: 'tensorflow-lite-support-api'
 }
 
 dependencies {

@@ -7,6 +7,9 @@ podfile_properties = JSON.parse(File.read(File.join(__dir__, 'Podfile.properties
 ENV['RCT_NEW_ARCH_ENABLED'] = '0' if podfile_properties['newArchEnabled'] == 'false'
 ENV['EX_DEV_CLIENT_NETWORK_INSPECTOR'] = podfile_properties['EX_DEV_CLIENT_NETWORK_INSPECTOR']
 
+source 'https://cdn.cocoapods.org/'
+source 'https://github.com/adjoeio/PlaytimeSpecExternal.git'
+
 platform :ios, podfile_properties['ios.deploymentTarget'] || '15.1'
 install! 'cocoapods',
   :deterministic_uuids => false
@@ -31,7 +34,6 @@ target 'zbdmobilewallet' do
 
   config = use_native_modules!(config_command)
 
-  
   use_frameworks! :linkage => podfile_properties['ios.useFrameworks'].to_sym if podfile_properties['ios.useFrameworks']
   use_frameworks! :linkage => ENV['USE_FRAMEWORKS'].to_sym if ENV['USE_FRAMEWORKS']
   use_frameworks! :linkage => :static
@@ -44,6 +46,8 @@ target 'zbdmobilewallet' do
   # Applovin
   pod 'AppLovinSDK'
   pod 'AppLovinMediationInMobiAdapter'
+
+  pod 'PlaytimeMonetize', '~> 1.8.0'
 
   use_react_native!(
     :path => config[:reactNativePath],

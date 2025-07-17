@@ -1,4 +1,7 @@
 <resources>
   <string name="app_name">zbd-mobile-wallet</string>
-  <string name="expo_runtime_version">1.0</string>
+  <string name="expo_splash_screen_resize_mode">cover</string>
+  <string name="expo_runtime_version">4.16</string>
+  <string name="facebook_app_id">1361288131553457</string>
+  <string name="facebook_client_token">24f179b1d2493f48ad270d5ce73daf8e</string>
 </resources>
