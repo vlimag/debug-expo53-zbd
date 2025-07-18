@@ -30,4 +30,6 @@ messaging().setBackgroundMessageHandler(async (remoteMessage) => {
   return;
 });
 
-registerRootComponent(Sentry.wrap(App));
+// Wrap **first**, then register
+const Root = Sentry.wrap(App);
+registerRootComponent(Root);

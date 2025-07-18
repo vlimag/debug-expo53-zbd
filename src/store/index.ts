@@ -7,15 +7,15 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { configureStore } from '@reduxjs/toolkit';
 import {
-  persistStore,
   createMigrate,
-  persistReducer,
   FLUSH,
-  REHYDRATE,
   PAUSE,
   PERSIST,
+  persistReducer,
+  persistStore,
   PURGE,
   REGISTER,
+  REHYDRATE,
 } from 'redux-persist';
 import { errorMiddleware } from './middleware/error';
 import { trackerMiddleware } from './middleware/tracker';
@@ -23,12 +23,6 @@ import { trackerMiddleware } from './middleware/tracker';
 import { rootReducer } from '../reducers';
 // Types
 import type { RootState } from '../types/redux';
-
-let reactotron: any;
-
-if (__DEV__ && typeof expect === 'undefined') {
-  reactotron = require('../../reactotron-config').default;
-}
 
 // Increment this version when you need to force a redux update to new reducer object
 const REDUX_STATE_VERSION = 4;
@@ -92,8 +86,6 @@ export const setupStore = (preloadedState?: RootState) => {
       trackerMiddleware,
     ],
   };
-  if (__DEV__ && reactotron && typeof expect === 'undefined')
-    config.enhancers = (getDefaultEnhancers) => getDefaultEnhancers().concat(reactotron.createEnhancer!());
   return configureStore(config);
 };
 const store = setupStore();
@@ -103,4 +95,5 @@ export type AppStore = ReturnType<typeof setupStore>;
 // Inferred type: {posts: PostsState, comments: CommentsState, users: UsersState}
 export type AppDispatch = AppStore['dispatch'];
 
-export { store, persistor };
+export { persistor, store };
+

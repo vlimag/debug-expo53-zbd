@@ -51,6 +51,7 @@ module.exports = {
     'consistent-return': 0,
     'no-nested-ternary': 0,
     'no-unused-expressions': 0,
+    'unused-imports/no-unused-imports': 'off',
     'no-use-before-define': 0,
     'prefer-destructuring': 0,
     'react/display-name': 0,
