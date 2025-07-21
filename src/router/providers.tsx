@@ -1,10 +1,11 @@
-import { useSelector } from 'react-redux';
-import { ThemeProvider } from 'styled-components/native';
-import Toast from 'react-native-toast-message';
-import { PersistGate } from 'redux-persist/integration/react';
-import React, { Dispatch, ReactNode, useEffect } from 'react';
 import { ActionSheetProvider } from '@expo/react-native-action-sheet';
+import React, { Dispatch, ReactNode, useEffect } from 'react';
+import { View } from 'react-native';
+import Toast from 'react-native-toast-message';
 import { QueryClientProvider } from 'react-query';
+import { useSelector } from 'react-redux';
+import { PersistGate } from 'redux-persist/integration/react';
+import { ThemeProvider } from 'styled-components/native';
 import { TapResearchProvider } from '../providers/tap-research-provider';
 
 // Store
@@ -14,35 +15,35 @@ import { persistor } from '../store';
 import { InAppBottomSheetComponent } from '../components/in-app-bottom-sheet';
 
 // Selectors
-import { selectTheme } from '../selectors/theme';
 import { selectAccountUserId } from '../selectors/account';
+import { selectTheme } from '../selectors/theme';
 
 // Actions
 import { setLocalStorageTheme } from '../actions/theme';
 import { fetchUser } from '../actions/user';
 
 // Utils
-import { zebe } from '../utils/zebe';
-import { toastConfig } from '../utils/toast';
-import { navigate } from './navigation-service';
-import { queryClient } from '../utils/react-query';
-import { localGetFCMToken, localGetToken } from '../utils/token';
 import { checkExpireTimeJwt } from '../utils/check-expire-time-jwt';
+import { queryClient } from '../utils/react-query';
+import { toastConfig } from '../utils/toast';
+import { localGetFCMToken, localGetToken } from '../utils/token';
+import { zebe } from '../utils/zebe';
+import { navigate } from './navigation-service';
 
 // Services
-import { setOAuth2JWTTokenStorage } from '../services/oauth2-api';
 import { setJWTTokenStorage } from '../services/api';
 import CacheService from '../services/cache';
+import { setOAuth2JWTTokenStorage } from '../services/oauth2-api';
 
 // Constants
-import { AUTH_HOME_ROUTE } from '../constants/routes';
 import { CONFIG_ENV } from '../config/env';
+import { AUTH_HOME_ROUTE } from '../constants/routes';
 
 // Types
-import { TokenHandled } from '../types/token-handled';
 import { useAppDispatch } from '../hooks/redux';
-import type { ErrorType } from '../types/error';
 import type { UserType } from '../types/account/user';
+import type { ErrorType } from '../types/error';
+import { TokenHandled } from '../types/token-handled';
 
 type Props = {
   children: ReactNode;
@@ -114,8 +115,10 @@ FCM Token: ${await localGetFCMToken()}
       <ThemeProvider theme={theme}>
         <PersistGate loading={null} persistor={persistor}>
           <TapResearchProvider apiToken={CONFIG_ENV.TAP_RESEARCH_API_TOKEN} userIdentifier={userId}>
-            <ActionSheetProvider>{children}</ActionSheetProvider>
-            <InAppBottomSheetComponent />
+            <View style={{ flex: 1 }}>
+              <ActionSheetProvider>{children}</ActionSheetProvider>
+              <InAppBottomSheetComponent />
+            </View>
           </TapResearchProvider>
         </PersistGate>
         <Toast config={toastConfig} />

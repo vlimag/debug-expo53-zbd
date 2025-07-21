@@ -54,7 +54,7 @@ const NotifierStyledWrapper = styled(SafeAreaView)`
   border-radius: 100px;
   border: 3px solid transparent;
   z-index: 500000;
-  background-color: ${({ theme }) => theme.colors.toastAlertBg};
+  background-color: ${({ theme }) => theme?.colors?.toastAlertBg || colors.lightGray2};
 `;
 
 const NotifierContent = styled(View)`
@@ -73,7 +73,7 @@ const NotifierText = styled(Text)`
   text-align: left;
   margin-top: 4px;
   letter-spacing: 0.25px;
-  color: ${({ theme }) => theme.colors.toastAlertText};
+  color: ${({ theme }) => theme?.colors?.toastAlertText || colors.dark};
   flex-shrink: 1;
 `;
 

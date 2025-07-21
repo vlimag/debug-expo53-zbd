@@ -28,7 +28,7 @@ const SafeTabBarView = styled.SafeAreaView<{ $bitcoinMenu: boolean; $screenWidth
   left: 0;
   width: ${({ $screenWidth }) => $screenWidth}px;
   position: absolute;
-  bottom: ${({ $bottom }) => -$bottom}px;
+  bottom: 0px;
   height: ${({ $bottom, $bitcoinMenu }) =>
     (PLATFORM_IOS === Platform.OS ? $bottom + 45 : $bottom + 63) + ($bitcoinMenu ? 55 : 0)}px;
 `;

@@ -57,13 +57,24 @@ const customOptions: NativeStackNavigationOptions =
 
 export const RootNavigator = memo(() => {
   const userId = useSelector(selectAccountUserId);
-  const navigationState = useNavigationState((state) => state);
+  const navigationState = (() => {
+    try {
+      return useNavigationState((state) => state);
+    } catch (error) {
+      console.warn('Navigation state not available:', error);
+      return null;
+    }
+  })();
   const isEmailVerified = useSelector(selectEmailVerified);
   const [hideVerifyEmail, setHideVerifyEmail] = useState(isEmailVerified);
   const dispatch = useAppDispatch();
 
   const handleAnalytics = useCallback(
     async (state) => {
+      if (!state) {
+        console.warn('Navigation state is null, skipping analytics');
+        return;
+      }
       const screenName = getRouteName(state);
       dispatch(setRouteName(screenName));
       !__DEV__ &&

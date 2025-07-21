@@ -264,7 +264,7 @@ export const Chart = ({
   const BTCPriceWrapper = useMemo(() => (thumbnail ? RowContainer : React.Fragment), [thumbnail]);
 
   return (
-    <>
+    <View>
       <TopChart>
         <View>
           <BTCPriceWrapper>
@@ -318,30 +318,36 @@ export const Chart = ({
           </Tooltip>
         )}
 
-        <StyledLineGraph
-          $thumbnail={thumbnail}
-          key={theme.type}
-          loading={loading || !btcPrice}
-          backgroundColor={theme?.colors.walletCards}
-          enablePanGesture
-          style={{ width: forcedWidth || width }}
-          animated
-          points={data}
-          color={theme.type === DARK_THEME ? colors.lime : colors.magicBlue}
-          range={{
-            y: { min: minPrice, max: maxPrice },
-          }}
-          panGestureDelay={0}
-          SelectionDot={SelectionDot}
-          onPointSelected={(index) => {
-            setSelectedIndex(index);
-          }}
-          onGestureEnd={() => {
-            setSelectedIndex(null);
-          }}
-        />
+        {thumbnail ? (
+          <View style={{ height: 40, backgroundColor: theme?.colors.walletCards, justifyContent: 'center', alignItems: 'center' }}>
+            <View style={{ height: 2, width: '80%', backgroundColor: theme.type === DARK_THEME ? colors.lime : colors.magicBlue }} />
+          </View>
+        ) : (
+          <StyledLineGraph
+            $thumbnail={thumbnail}
+            key={theme.type}
+            loading={loading || !btcPrice}
+            backgroundColor={theme?.colors.walletCards}
+            enablePanGesture={true}
+            style={{ width: forcedWidth || width }}
+            animated
+            points={data}
+            color={theme.type === DARK_THEME ? colors.lime : colors.magicBlue}
+            range={{
+              y: { min: minPrice, max: maxPrice },
+            }}
+            panGestureDelay={0}
+            SelectionDot={SelectionDot}
+            onPointSelected={(index) => {
+              setSelectedIndex(index);
+            }}
+            onGestureEnd={() => {
+              setSelectedIndex(null);
+            }}
+          />
+        )}
       </ChartWrapper>
-    </>
+    </View>
   );
 };
 
