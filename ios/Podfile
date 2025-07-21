@@ -19,7 +19,12 @@ prepare_react_native_project!
 use_frameworks!
 inhibit_all_warnings!
 
-target 'zbdmobilewallet' do
+abstract_target 'AllZBDWallet' do
+  target 'zbdmobilewallet'
+  target 'zbdmobilewalletQa'  
+  target 'zbdmobilewalletDev'
+  target 'zbdmobilewalletPreview'
+
   use_expo_modules!
 
   if ENV['EXPO_USE_COMMUNITY_AUTOLINKING'] == '1'
@@ -45,6 +50,8 @@ target 'zbdmobilewallet' do
   # Enable modular headers for specific Firebase dependencies
   pod 'GoogleUtilities', :modular_headers => true
   pod 'FirebaseCoreInternal', :modular_headers => true
+
+  pod 'GoogleTagManager', '~> 7.0'
 
   # Applovin
   pod 'AppLovinSDK'

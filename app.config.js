@@ -16,6 +16,15 @@ const BUNDLE_ID =
     ? 'io.zebedee.preview.wallet'
     : 'io.zebedee.wallet';
 
+const SCHEME =
+  process.env.APP_VARIANT === 'qa'
+    ? 'zebedeewallet-qa'
+    : process.env.APP_VARIANT === 'dev'
+    ? 'zebedeewallet-dev'
+    : process.env.APP_VARIANT === 'preview'
+    ? 'zebedeewallet-preview'
+    : 'zebedeewallet';
+
 const BASE_URL = `https://${ENV}.zebedee.io`;
 
 export default {
@@ -23,7 +32,7 @@ export default {
     name: 'zbd-mobile-wallet',
     owner: 'zbdmobilewallet',
     slug: 'zbd-mobile-wallet',
-    scheme: 'zebedeewallet',
+    scheme: SCHEME,
     runtimeVersion: packageInfo.version.split('.').slice(0, 2).join('.'),
     // runtimeVersion: `${packageInfo.version.split('.').slice(0, 2).join('.')}-${profile}`,
     version: packageInfo.version,
