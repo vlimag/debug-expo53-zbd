@@ -5,6 +5,7 @@ import LottieView from 'lottie-react-native';
 import React, { Dispatch, memo, useCallback, useEffect, useRef, useState } from 'react';
 import { LogBox, Text, View } from 'react-native';
 import { getBundleId } from 'react-native-device-info';
+import { setJSExceptionHandler } from 'react-native-exception-handler';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { MenuProvider } from 'react-native-popup-menu';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
@@ -23,6 +24,7 @@ import { UpdateAppScreen } from './src/screens';
 
 // Utils
 import { Providers } from './src/router/providers';
+import { errorHandler } from './src/utils/error-handler';
 import { removeAppWokeUpFromPn } from './src/utils/push-notifications';
 import { setStatusBarPrimary } from './src/utils/status-bar';
 
@@ -49,6 +51,7 @@ import { useAppReturn } from './src/hooks/useAppReturn';
 import { useEuCompliance } from './src/hooks/useEuCompliance';
 import { useInitAdjoe } from './src/hooks/useInitAdjoe';
 import { useRewardsSdkRedirect } from './src/hooks/useRewardsSdkRedirect';
+import { useScreen } from './src/hooks/useScreen';
 import { useSendDataAuth } from './src/hooks/useSendDataAuth';
 
 // Constants
@@ -83,7 +86,6 @@ import { selectTheme } from './src/selectors/theme';
 import ErrorBoundary from './src/components/error-handler/error-boundary';
 
 // Types
-import { useScreen } from './src/hooks/useScreen';
 import { TokenHandled } from './src/types/token-handled';
 
 const lottieStyles = {
@@ -137,10 +139,10 @@ Sentry.init({
 });
 
 // Handles exceptions in higher order components
-// setJSExceptionHandler((e, isFatal) => {
-//   const typeError = String(e || '').includes('TypeError');
-//   errorHandler(e, isFatal, typeError);
-// }, true);
+setJSExceptionHandler((e, isFatal) => {
+  const typeError = String(e || '').includes('TypeError');
+  errorHandler(e, isFatal, typeError);
+}, true);
 
 // Prevent native splash screen from autohiding before App component declaration
 preventAutoHideAsync()

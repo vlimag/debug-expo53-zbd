@@ -43,3 +43,5 @@ app-example
 
 /ios/AppLovinQualityServiceSetup-ios.rb
 .env.local
+
+android/app/.cxx/*

@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">80.43% </span>
+                <span class="strong">76.08% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>37/46</span>
+                <span class='fraction'>35/46</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">70.76% </span>
+                <span class="strong">64.61% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>46/65</span>
+                <span class='fraction'>42/65</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">71.42% </span>
+                <span class="strong">64.28% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>10/14</span>
+                <span class='fraction'>9/14</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">88.88% </span>
+                <span class="strong">86.11% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>32/36</span>
+                <span class='fraction'>31/36</span>
             </div>
         
             
@@ -348,7 +348,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">22x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">15x</span>
+<span class="cline-any cline-yes">14x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -409,10 +409,10 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">15x</span>
-<span class="cline-any cline-yes">15x</span>
-<span class="cline-any cline-yes">15x</span>
-<span class="cline-any cline-yes">15x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">14x</span>
 <span class="cline-any cline-yes">6x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -424,14 +424,14 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">15x</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -440,7 +440,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -450,7 +450,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">15x</span>
+<span class="cline-any cline-yes">14x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -491,7 +491,7 @@
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">15x</span>
+<span class="cline-any cline-yes">14x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -685,8 +685,8 @@ export function LNAddressCheck({
         isAvailable: true,
         isCurrentLNAddress: false,
       }));
-    } else {
-      setState((prevState) =&gt; ({
+    } else <span class="missing-if-branch" title="else path not taken" >E</span>{
+<span class="cstat-no" title="statement not covered" >      setState(<span class="fstat-no" title="function not covered" >(p</span>revState) =&gt; (<span class="cstat-no" title="statement not covered" >{</span></span>
         ...prevState,
         error: null,
         isLoading: false,
@@ -760,7 +760,7 @@ export function LNAddressCheck({
                   (state.isAvailable ? (
                     &lt;FontAwesome5 size={16} name={ICONS.CHECK_CIRCLE} color={colors.green2} solid /&gt;
                   ) : (
-                    &lt;FontAwesome5 size={16} name={ICONS.TIMES_CIRCLE} color={colors.red} solid /&gt;
+<span class="branch-1 cbranch-no" title="branch not covered" >                    &lt;FontAwesome5 size={16} name={ICONS.TIMES_CIRCLE} color={colors.red} solid /&gt;</span>
                   ))}
               &lt;/View&gt;
             )}
@@ -793,7 +793,7 @@ export function LNAddressCheck({
               &lt;/GamerTagHelperText&gt;
             )}
             {!state.isAvailable &amp;&amp; (
-              &lt;GamerTagHelperText&gt;{isCashApp ? <span class="branch-0 cbranch-no" title="branch not covered" >'$Cashtag not found' </span>: 'Address not found'}&lt;/GamerTagHelperText&gt;
+<span class="branch-1 cbranch-no" title="branch not covered" >              &lt;GamerTagHelperText&gt;{isCashApp ? '$Cashtag not found' : 'Address not found'}&lt;/GamerTagHelperText&gt;</span>
             )}
           &lt;/&gt;
         )}
@@ -808,7 +808,7 @@ export function LNAddressCheck({
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-07-11T17:58:45.446Z
+                at 2025-07-22T19:25:09.714Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

@@ -48,9 +48,9 @@ export const TOAST_TYPES = {
   NETWORK_LOADING_NOTIFIER_TYPE,
 };
 
-const marginTop = Platform.OS === PLATFORM_IOS ? '48px' : '20px';
+const getMarginTop = () => Platform.OS === PLATFORM_IOS ? '48px' : '20px';
 const NotifierStyledWrapper = styled(SafeAreaView)`
-  margin: ${({ $isStatic }) => ($isStatic ? `${marginTop} 0 0px` : `${marginTop} 20px`)};
+  margin: ${({ $isStatic }) => ($isStatic ? `${getMarginTop()} 0 0px` : `${getMarginTop()} 20px`)};
   border-radius: 100px;
   border: 3px solid transparent;
   z-index: 500000;

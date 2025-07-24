@@ -1,7 +1,7 @@
+import { DashPathEffect, Group, Line } from '@shopify/react-native-skia';
+import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import { View } from 'react-native';
 import { LineGraph, SelectionDotProps } from 'react-native-graph';
-import React, { useState, useMemo, useEffect, memo, useCallback } from 'react';
-import Svg, { Path } from 'react-native-svg';
-import { useTheme } from 'styled-components';
 import Animated, {
   runOnJS,
   useAnimatedReaction,
@@ -10,10 +10,10 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
-import { View } from 'react-native';
-import styled from 'styled-components/native';
+import Svg, { Path } from 'react-native-svg';
 import { useSelector } from 'react-redux';
-import { Group, Line, DashPathEffect } from '@shopify/react-native-skia';
+import { useTheme } from 'styled-components';
+import styled from 'styled-components/native';
 
 // Utils
 import { getCurrencyFromUSD } from '../utils/amounts';
@@ -126,10 +126,12 @@ const ChangeText = styled.Text`
   font-size: 11px;
 `;
 
-const StyledLineGraph = styled(LineGraph)<{ $thumbnail: boolean }>`
-  height: ${({ $thumbnail }) => ($thumbnail ? 40 : 90)}px;
-  overflow: visible;
-`;
+// Direct style object to avoid wrapper issues with GestureDetector
+const getLineGraphStyle = (thumbnail: boolean, width: number) => ({
+  width: width,
+  height: thumbnail ? 40 : 90,
+  overflow: 'visible' as const,
+});
 
 const ChangeComp = ({
   percentChangeStyle,
@@ -261,7 +263,7 @@ export const Chart = ({
     return getCurrencyFromUSD({ amount, code: preferredCurrencyIsoCode });
   }, [tooltipVisible, data, selectedIndex, btcPrice, preferredCurrencyIsoCode]);
 
-  const BTCPriceWrapper = useMemo(() => (thumbnail ? RowContainer : React.Fragment), [thumbnail]);
+  const BTCPriceWrapper = useMemo(() => (thumbnail ? RowContainer : View), [thumbnail]);
 
   return (
     <View>
@@ -323,13 +325,12 @@ export const Chart = ({
             <View style={{ height: 2, width: '80%', backgroundColor: theme.type === DARK_THEME ? colors.lime : colors.magicBlue }} />
           </View>
         ) : (
-          <StyledLineGraph
-            $thumbnail={thumbnail}
+          <LineGraph
             key={theme.type}
             loading={loading || !btcPrice}
             backgroundColor={theme?.colors.walletCards}
             enablePanGesture={true}
-            style={{ width: forcedWidth || width }}
+            style={getLineGraphStyle(thumbnail, forcedWidth || width)}
             animated
             points={data}
             color={theme.type === DARK_THEME ? colors.lime : colors.magicBlue}

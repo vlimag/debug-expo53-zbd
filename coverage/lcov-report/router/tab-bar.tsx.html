@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">86% </span>
+                <span class="strong">86.27% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>43/50</span>
+                <span class='fraction'>44/51</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">59.45% </span>
+                <span class="strong">60.97% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>22/37</span>
+                <span class='fraction'>25/41</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">77.77% </span>
+                <span class="strong">78.94% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>14/18</span>
+                <span class='fraction'>15/19</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">89.58% </span>
+                <span class="strong">89.79% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>43/48</span>
+                <span class='fraction'>44/49</span>
             </div>
         
             
@@ -299,6 +299,7 @@
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -373,7 +374,6 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -457,22 +457,22 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import styled, { useTheme } from 'styled-components/native';
-import React, { memo, useCallback } from 'react';
-import { useSelector } from 'react-redux';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React, { memo, useCallback } from 'react';
 import { Platform } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSelector } from 'react-redux';
+import styled, { useTheme } from 'styled-components/native';
 &nbsp;
 // Selectors
 import { selectPayRequestAction } from '../selectors/appSetting';
 import { selectWalletStateConfig } from '../selectors/wallet';
 &nbsp;
 // Constants
-import { typo } from '../theme';
-import { PLATFORM_IOS } from '../constants/platform';
-import { newIconRoutes, tabIcons } from '../constants/navigation';
-import { BOTTOM_TAB_NAVIGATION_ID } from '../constants/tests';
 import { RESTRICTED_FEATURES } from '../constants/compliance';
+import { newIconRoutes, tabIcons } from '../constants/navigation';
+import { PLATFORM_IOS } from '../constants/platform';
+import { BOTTOM_TAB_NAVIGATION_ID } from '../constants/tests';
+import { typo } from '../theme';
 &nbsp;
 // Components
 import { PrimaryLabel } from '../components/atoms/styled-atoms/styled';
@@ -487,14 +487,15 @@ const SafeTabBarView = styled.SafeAreaView&lt;{ $bitcoinMenu: boolean; $screenWi
   left: 0;
   width: ${({ $screenWidth }) =&gt; $screenWidth}px;
   position: absolute;
-  bottom: ${({ bottom }) =&gt; -bottom}px;
-  height: ${({ bottom, $bitcoinMenu }) =&gt;
-    (PLATFORM_IOS === Platform.OS ? bottom + 45 : <span class="branch-1 cbranch-no" title="branch not covered" >bottom + 63)</span> + ($bitcoinMenu ? <span class="branch-0 cbranch-no" title="branch not covered" >55 </span>: 0)}px;
+  bottom: -${({ $bottom }) =&gt; $bottom || 0}px;
+  height: ${({ $bottom, $bitcoinMenu }) =&gt;
+    (PLATFORM_IOS === Platform.OS ? $bottom + 45 : <span class="branch-1 cbranch-no" title="branch not covered" >$bottom + 63)</span> + ($bitcoinMenu ? <span class="branch-0 cbranch-no" title="branch not covered" >55 </span>: 0)}px;
 `;
 &nbsp;
 const TabBar = styled.View&lt;{ $bitcoinMenu: boolean }&gt;`
-  height: ${({ bottom, $bitcoinMenu }) =&gt; bottom + 63 + ($bitcoinMenu ? <span class="branch-0 cbranch-no" title="branch not covered" >55 </span>: 0)}px;
-  padding-bottom: ${({ bottom }) =&gt; bottom || <span class="branch-1 cbranch-no" title="branch not covered" >0}</span>px;
+  height: ${({ $bottom, $bitcoinMenu }) =&gt; $bottom + 63 + ($bitcoinMenu ? <span class="branch-0 cbranch-no" title="branch not covered" >55 </span>: 0)}px;
+  padding-bottom: ${({ $bottom }) =&gt; $bottom || <span class="branch-1 cbranch-no" title="branch not covered" >0}</span>px;
+  margin-bottom: ${({ $bottom }) =&gt; $bottom ? -$bottom - 12 : <span class="branch-1 cbranch-no" title="branch not covered" >0}</span>px;
   border-top-color: ${({ $theme }) =&gt; $theme.colors.navbarBorderBottom};
   display: flex;
   border-top-width: 1px;
@@ -564,8 +565,7 @@ export const CustomTabBar = memo(
 &nbsp;
       <span class="missing-if-branch" title="else path not taken" >E</span>if (!isFocused &amp;&amp; !event.defaultPrevented) {
         // The `merge: true` option makes sure that the params inside the tab screen are preserved
-        navigation.navigate({
-          name: route.name,
+        navigation.navigate(route.name, {
           merge: true,
         });
       }
@@ -608,7 +608,7 @@ export const CustomTabBar = memo(
         &lt;TabBar
           $bitcoinMenu={showBitcoinMenu}
           $theme={theme}
-          bottom={handleInsetBottom()}
+          $bottom={handleInsetBottom()}
           $payRequestAction={payRequestAction}
         &gt;
           &lt;TabBarInnerWrapper $theme={theme}&gt;
@@ -661,7 +661,7 @@ export const CustomTabBar = memo(
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-07-11T17:58:45.446Z
+                at 2025-07-22T19:25:09.714Z
             </div>
         <script src="../prettify.js"></script>
         <script>

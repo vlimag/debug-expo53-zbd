@@ -302,7 +302,8 @@
 <a name='L237'></a><a href='#L237'>237</a>
 <a name='L238'></a><a href='#L238'>238</a>
 <a name='L239'></a><a href='#L239'>239</a>
-<a name='L240'></a><a href='#L240'>240</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L240'></a><a href='#L240'>240</a>
+<a name='L241'></a><a href='#L241'>241</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -470,6 +471,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -547,29 +549,29 @@
  * ZEBEDEE Wallet can not be copied and/or distributed without the express
  * permission of Zebedee, Inc. and its affiliates.
  */
-import React, { useCallback, useState, useEffect } from 'react';
+import FastImage from '@d11/react-native-fast-image';
+import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
-import styled from 'styled-components/native';
 import { useSelector } from 'react-redux';
-import FastImage from 'react-native-fast-image';
 import { useTheme } from 'styled-components';
+import styled from 'styled-components/native';
 &nbsp;
 // Components
-import { ScreenWrapperContainer } from '../containers/screenWrapper';
-import { TopPadding } from '../components/atoms/top-padding';
-import { PrimaryLabel } from '../components/atoms/styled-atoms/styled';
 import { Button } from '../components/atoms/button';
+import { PrimaryLabel } from '../components/atoms/styled-atoms/styled';
+import { TopPadding } from '../components/atoms/top-padding';
 import { Icon } from '../components/icon';
+import { ScreenWrapperContainer } from '../containers/screenWrapper';
 &nbsp;
 // Constants
-import { colors, spacing, typo, vars } from '../theme';
-import { navigate } from '../router/navigation-service';
-import { WEB_VIEW_ROUTE, HOME_ROUTE } from '../constants/routes';
-import { TERMS_AND_CONDITIONS_BTN_ID } from '../constants/tests';
 import { PRIMARY_BUTTON, TRANSPARENT_BUTTON } from '../constants/buttons';
-import { ICONS } from '../constants/icons';
 import { DISCLOSURES_LINKS_MAP } from '../constants/compliance';
+import { ICONS } from '../constants/icons';
 import { RESIZE_CONTAIN } from '../constants/image';
+import { HOME_ROUTE, WEB_VIEW_ROUTE } from '../constants/routes';
+import { TERMS_AND_CONDITIONS_BTN_ID } from '../constants/tests';
+import { navigate } from '../router/navigation-service';
+import { colors, spacing, typo, vars } from '../theme';
 &nbsp;
 // Hooks
 import { useAppDispatch } from '../hooks/redux';
@@ -578,17 +580,17 @@ import { useAppDispatch } from '../hooks/redux';
 import { setHasDeclinedEuTerms, submitDisclosureAgreements } from '../actions/compliance';
 &nbsp;
 // Utils
-import { toastError } from '../utils/toast';
 import { filterAuthDisclosureIds, setEuTermsDeclined } from '../utils/compliance';
+import { toastError } from '../utils/toast';
 &nbsp;
 // Selectors
-import { selectIsFetchingDisclosures } from '../selectors/compliance';
 import { selectAccountJurisdictionId, selectOutstandingDisclosures } from '../selectors/account';
+import { selectIsFetchingDisclosures } from '../selectors/compliance';
 &nbsp;
 // Assets
 import btcSparkleWarning from '../assets/images/btc-sparkle-warning.png';
-import { formatDateToString } from '../utils/datetime';
 import { useAndroidBackButton } from '../hooks/useAndroidBackButton';
+import { formatDateToString } from '../utils/datetime';
 &nbsp;
 // Analytics
 import { trackOutstandingTerms } from '../analytics/mixpanel/events';
@@ -713,7 +715,8 @@ export const AuthTermsAndConditionsScreen = <span class="fstat-no" title="functi
       &lt;WarningTitle&gt;Warning!&lt;/WarningTitle&gt;
       &lt;WarningTextBold&gt;{`You must accept the new terms and\nconditions${handleDeadlineDate()}`}&lt;/WarningTextBold&gt;
       &lt;WarningText&gt;
-        If you don't accept, your account will be closed, and funds will only be accessible via customer support.
+        If you don't accept, your account will be closed, and funds will only be accessible via
+        customer support.
         {'\n\n'}
         If you decline, please remove your funds{handleDeadlineDate()}.
       &lt;/WarningText&gt;
@@ -734,7 +737,7 @@ export const AuthTermsAndConditionsScreen = <span class="fstat-no" title="functi
         {isDeclined ? renderWarningContent() : renderNormalContent()}
         &lt;InnerWrapper&gt;
           {isFetchingDisclosures ? (
-            &lt;ActivityIndicator size="large" color={colors.blackBlue} /&gt;
+            &lt;ActivityIndicator size='large' color={colors.blackBlue} /&gt;
           ) : (
             &lt;&gt;
               &lt;View&gt;
@@ -754,21 +757,21 @@ export const AuthTermsAndConditionsScreen = <span class="fstat-no" title="functi
               &lt;/View&gt;
               &lt;View&gt;
                 &lt;BottomDesc&gt;
-                  By tapping 'Agree', you are acknowledging that you have reviewed and are accepting the above
-                  documents.
+                  By tapping 'Agree', you are acknowledging that you have reviewed and are accepting
+                  the above documents.
                 &lt;/BottomDesc&gt;
                 &lt;Button
                   type={PRIMARY_BUTTON}
                   testID={TERMS_AND_CONDITIONS_BTN_ID}
                   accessibilityLabel={TERMS_AND_CONDITIONS_BTN_ID}
-                  label="Agree"
+                  label='Agree'
                   isLoading={isSubmitting || !disclosureIds}
                   onPress={handleAgree}
                   style={{ marginBottom: spacing.base }}
                 /&gt;
                 &lt;Button
                   type={TRANSPARENT_BUTTON}
-                  label="Decline"
+                  label='Decline'
                   onPress={handleDecline}
                   labelStyles={{ color: theme.colors.textPrimary }}
                 /&gt;
@@ -787,7 +790,7 @@ export const AuthTermsAndConditionsScreen = <span class="fstat-no" title="functi
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-07-11T17:58:45.022Z
+                at 2025-07-22T19:25:09.209Z
             </div>
         <script src="../prettify.js"></script>
         <script>

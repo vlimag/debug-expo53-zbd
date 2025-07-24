@@ -140,7 +140,13 @@
 <a name='L75'></a><a href='#L75'>75</a>
 <a name='L76'></a><a href='#L76'>76</a>
 <a name='L77'></a><a href='#L77'>77</a>
-<a name='L78'></a><a href='#L78'>78</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -170,6 +176,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -200,7 +207,12 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -217,9 +229,9 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React from 'react';
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import FastImage from '@d11/react-native-fast-image';
+import React from 'react';
 import styled from 'styled-components/native';
-import FastImage from 'react-native-fast-image';
 &nbsp;
 // Hooks
 import { useSpendLock } from '../../hooks/use-spend-lock';
@@ -228,8 +240,8 @@ import { useSpendLock } from '../../hooks/use-spend-lock';
 import { Modal } from '../modal';
 &nbsp;
 // Assets
-import pending from '../../assets/images/pending-2.png';
 import lock from '../../assets/images/lock.png';
+import pending from '../../assets/images/pending-2.png';
 &nbsp;
 // Constants
 import { spacing } from '../../theme';
@@ -251,17 +263,18 @@ const ModalContent = {
     title: 'Your wallet is locked',
     description: (
       &lt;&gt;
-        Spending is temporarily locked on your wallet while we make sure your account is safe - but don’t worry, you can
-        still earn, and your sats will be safe and sound. {'\n'}
-        {'\n'}Wallets are usually unlocked within 1 hour, but may take up to 24. Please check back later, and contact
-        support if you continue to have issues.
+        Spending is temporarily locked on your wallet while we make sure your account is safe - but
+        don’t worry, you can still earn, and your sats will be safe and sound. {'\n'}
+        {'\n'}Wallets are usually unlocked within 1 hour, but may take up to 24. Please check back
+        later, and contact support if you continue to have issues.
       &lt;/&gt;
     ),
     topImage: &lt;LockImg source={lock} /&gt;,
   },
   pending: {
     title: 'Your funds are pending.',
-    description: 'Thank you for verifying your identity. Your funds will typically be available within 15-60 minutes.',
+    description:
+      'Thank you for verifying your identity. Your funds will typically be available within 15-60 minutes.',
     topImage: &lt;PendingImg source={pending} /&gt;,
   },
 };
@@ -277,7 +290,12 @@ export const SpendLockModal = ({
 }) =&gt; {
   const { spendLockShouldKyc, spendLock, spendLockPending } = useSpendLock();
 &nbsp;
-  const content = spendLockShouldKyc || spendLock ? <span class="branch-0 cbranch-no" title="branch not covered" >ModalContent.lock </span>: spendLockPending ? <span class="branch-0 cbranch-no" title="branch not covered" >ModalContent.pending </span>: null;
+  const content =
+    spendLockShouldKyc || spendLock
+      ? <span class="branch-0 cbranch-no" title="branch not covered" >ModalContent.lock</span>
+      : spendLockPending
+      ? <span class="branch-0 cbranch-no" title="branch not covered" >ModalContent.pending</span>
+      : null;
 &nbsp;
   <span class="missing-if-branch" title="else path not taken" >E</span>if (!content &amp;&amp; !isCheckingKycStatus) return null;
 &nbsp;
@@ -301,7 +319,7 @@ export const SpendLockModal = ({
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-07-11T17:58:45.022Z
+                at 2025-07-22T19:25:09.209Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

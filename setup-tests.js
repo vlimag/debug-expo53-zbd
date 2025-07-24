@@ -592,16 +592,125 @@ beforeAll(() => {
 });
 
 // Silence the warning: Animated: `useNativeDriver` is not supported because the native animated module is missing
-jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
+// Mock the Animated module to prevent native driver warnings
+jest.mock('react-native/Libraries/Animated/NativeAnimatedModule');
+
 
 jest.mock('@sparkfabrik/react-native-idfa-aaid', () => ({
   getAdvertisingInfo: jest.fn(),
 }));
 
+jest.mock('@react-navigation/native', () => {
+  const React = require('react');
+  const actual = {
+    useNavigation: () => ({
+      navigate: jest.fn(),
+      goBack: jest.fn(),
+      dispatch: jest.fn(),
+      setOptions: jest.fn(),
+      addListener: jest.fn(() => () => {}), // Return unsubscribe function
+      removeListener: jest.fn(),
+      canGoBack: jest.fn(),
+      getParent: jest.fn(),
+      getState: jest.fn(),
+      reset: jest.fn(),
+      setParams: jest.fn(),
+    }),
+    useRoute: jest.fn(() => ({
+      key: 'test-key',
+      name: 'TestScreen',
+      params: {},
+    })),
+    useNavigationState: jest.fn((selector) => {
+      const mockState = {
+        routes: [{ name: 'MockScreen', key: 'mock-key' }],
+        index: 0,
+      };
+      return selector ? selector(mockState) : mockState;
+    }),
+    useFocusEffect: jest.fn(),
+    useIsFocused: () => true,
+    NavigationContainer: ({ children }) => children,
+    CommonActions: {
+      navigate: jest.fn(),
+      goBack: jest.fn(),
+      reset: jest.fn(),
+      setParams: jest.fn(),
+    },
+    StackActions: {
+      push: jest.fn(),
+      pop: jest.fn(),
+      popToTop: jest.fn(),
+      replace: jest.fn(),
+    },
+    DrawerActions: {
+      openDrawer: jest.fn(),
+      closeDrawer: jest.fn(),
+      toggleDrawer: jest.fn(),
+    },
+    TabActions: {
+      jumpTo: jest.fn(),
+    },
+    createNavigatorFactory: jest.fn(() => () => ({
+      Navigator: ({ children }) => children,
+      Screen: ({ children }) => children,
+    })),
+  };
+  return actual;
+});
+
+jest.mock('@react-navigation/material-top-tabs', () => ({
+  createMaterialTopTabNavigator: jest.fn(() => ({
+    Navigator: ({ children }) => children,
+    Screen: ({ children }) => children,
+  })),
+}));
+
+jest.mock('expo-video', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  return {
+    VideoView: React.forwardRef((props, ref) => <View {...props} ref={ref} />),
+    useVideoPlayer: jest.fn(() => ({
+      play: jest.fn(),
+      pause: jest.fn(),
+      seek: jest.fn(),
+      replace: jest.fn(),
+      release: jest.fn(),
+      muted: false,
+      playing: false,
+      currentTime: 0,
+      duration: 0,
+      volume: 1,
+      playbackRate: 1,
+      status: 'idle',
+    })),
+  };
+});
+
 jest.mock('lottie-react-native', () => {
   const React = require('react');
   const { View } = require('react-native');
   return (props) => <View {...props} />;
+});
+
+jest.mock('react-native-toast-message', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  return {
+    __esModule: true,
+    default: {
+      show: jest.fn(),
+      hide: jest.fn(),
+      success: jest.fn(),
+      error: jest.fn(),
+      info: jest.fn(),
+    },
+    BaseToast: View,
+    ErrorToast: View,
+    InfoToast: View,
+    SuccessToast: View,
+  };
 });
 
 NativeModules.SettingsManager = NativeModules.SettingsManager || {

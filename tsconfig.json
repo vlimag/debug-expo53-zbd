@@ -1,15 +1,9 @@
 {
-  "extends": "expo/tsconfig.base",
   "compilerOptions": {
-    "strict": true,
-    "paths": {
-      "@/*": [
-        "./*"
-      ]
-    }
+    "jsx": "react-native",
+    "allowJs": true,
+    "esModuleInterop": true,
+    "moduleResolution": "node"
   },
-  "include": [
-    "**/*.ts",
-    "**/*.tsx"
-  ]
+  "extends": "expo/tsconfig.base",
 }

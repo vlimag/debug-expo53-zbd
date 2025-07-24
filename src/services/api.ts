@@ -15,7 +15,7 @@ import { AdvertisingIdentifiers } from './advertising-identifiers';
 import { api as publicApi } from './public-api';
 
 // Constants
-import { DEFAULT_HEADERS, USER_TYPE_TAG_HEADER, backendTarget } from '../constants/api';
+import { getDefaultHeaders, USER_TYPE_TAG_HEADER, backendTarget } from '../constants/api';
 import { PW_JWT_TOKEN } from '../constants/jwt';
 import { TRANSACTION_TYPES } from '../constants/transactions';
 import { CONFIG_ENV } from '../config/env';
@@ -112,50 +112,90 @@ import { removeCharsAtPositions } from '../utils/string';
 
 export const api = createAxiosInstance({
   baseURL: CONFIG_ENV.API_BASE_URL,
-  headers: DEFAULT_HEADERS,
   timeout: 15000,
+});
+
+// Set headers using interceptor to evaluate at runtime
+api.interceptors.request.use((config) => {
+  config.headers = { ...config.headers, ...getDefaultHeaders() };
+  return config;
 });
 
 export const apiV1NoInternal = createAxiosInstance({
   baseURL: CONFIG_ENV.API_BASE_PUBLIC_URL,
-  headers: DEFAULT_HEADERS,
   timeout: 15000,
+});
+
+// Set headers using interceptor to evaluate at runtime
+apiV1NoInternal.interceptors.request.use((config) => {
+  config.headers = { ...config.headers, ...getDefaultHeaders() };
+  return config;
 });
 
 export const apiV2 = createAxiosInstance({
   baseURL: CONFIG_ENV.API_BASE_URL_V2,
-  headers: DEFAULT_HEADERS,
   timeout: 15000,
+});
+
+// Set headers using interceptor to evaluate at runtime
+apiV2.interceptors.request.use((config) => {
+  config.headers = { ...config.headers, ...getDefaultHeaders() };
+  return config;
 });
 
 export const apiV2Auth = createAxiosInstance({
   baseURL: CONFIG_ENV.API_BASE_URL_V2_AUTH,
-  headers: DEFAULT_HEADERS,
   timeout: 15000,
+});
+
+// Set headers using interceptor to evaluate at runtime
+apiV2Auth.interceptors.request.use((config) => {
+  config.headers = { ...config.headers, ...getDefaultHeaders() };
+  return config;
 });
 
 export const magneto = createAxiosInstance({
   baseURL: CONFIG_ENV.MAGNETO_V1,
-  headers: DEFAULT_HEADERS,
   timeout: 15000,
+});
+
+// Set headers using interceptor to evaluate at runtime
+magneto.interceptors.request.use((config) => {
+  config.headers = { ...config.headers, ...getDefaultHeaders() };
+  return config;
 });
 
 export const magnetoV2 = createAxiosInstance({
   baseURL: CONFIG_ENV.MAGNETO_V2,
-  headers: DEFAULT_HEADERS,
   timeout: 15000,
+});
+
+// Set headers using interceptor to evaluate at runtime
+magnetoV2.interceptors.request.use((config) => {
+  config.headers = { ...config.headers, ...getDefaultHeaders() };
+  return config;
 });
 
 export const magnetoV3 = createAxiosInstance({
   baseURL: CONFIG_ENV.MAGNETO_V3,
-  headers: DEFAULT_HEADERS,
   timeout: 15000,
+});
+
+// Set headers using interceptor to evaluate at runtime
+magnetoV3.interceptors.request.use((config) => {
+  config.headers = { ...config.headers, ...getDefaultHeaders() };
+  return config;
 });
 
 export const apiV0 = createAxiosInstance({
   baseURL: CONFIG_ENV.API_V0_BASE_PUBLIC_URL,
-  headers: DEFAULT_HEADERS,
   timeout: 15000,
+});
+
+// Set headers using interceptor to evaluate at runtime
+apiV0.interceptors.request.use((config) => {
+  config.headers = { ...config.headers, ...getDefaultHeaders() };
+  return config;
 });
 
 export const isMagnetoAuthorized = () => !!magneto.defaults.headers.common.Authorization;

@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">11.11% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>9/9</span>
+                <span class='fraction'>1/9</span>
             </div>
         
             
@@ -37,16 +37,16 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">0% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>2/2</span>
+                <span class='fraction'>0/2</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">11.11% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>9/9</span>
+                <span class='fraction'>1/9</span>
             </div>
         
             
@@ -61,7 +61,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line high'></div>
+    <div class='status-line low'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -107,18 +107,18 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">21x</span>
-<span class="cline-any cline-yes">10x</span>
-<span class="cline-any cline-yes">10x</span>
-<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">10x</span>
-<span class="cline-any cline-yes">8x</span>
-<span class="cline-any cline-yes">8x</span>
-<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -137,18 +137,18 @@ import { useMemo } from 'react';
 import { selectPreferredCurrencyISOCode, selectWalletUsdToCurrencyRate } from '../selectors/wallet';
 import { selectFiatBTCUSD } from '../selectors/fiat';
 &nbsp;
-export const useAmountInPreferredCurrency = ({ amountSats }: { amountSats: number }) =&gt; {
-  const preferredCurrencyISOCode = useSelector(selectPreferredCurrencyISOCode);
-  const usdToCurrencyRate = useSelector(selectWalletUsdToCurrencyRate);
-  const btcPrice = useSelector(selectFiatBTCUSD);
+export const useAmountInPreferredCurrency = <span class="fstat-no" title="function not covered" >({</span> amountSats }: { amountSats: number }) =&gt; {
+  const preferredCurrencyISOCode = <span class="cstat-no" title="statement not covered" >useSelector(selectPreferredCurrencyISOCode);</span>
+  const usdToCurrencyRate = <span class="cstat-no" title="statement not covered" >useSelector(selectWalletUsdToCurrencyRate);</span>
+  const btcPrice = <span class="cstat-no" title="statement not covered" >useSelector(selectFiatBTCUSD);</span>
 &nbsp;
-  const amountInPreferredCurrency = useMemo(() =&gt; {
-    const msatsToBtc = amountSats / 100_000_000;
-    const btcToUsd = msatsToBtc * btcPrice;
-    return btcToUsd * usdToCurrencyRate;
+  const amountInPreferredCurrency = <span class="cstat-no" title="statement not covered" >useMemo(<span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
+    const msatsToBtc = <span class="cstat-no" title="statement not covered" >amountSats / 100_000_000;</span>
+    const btcToUsd = <span class="cstat-no" title="statement not covered" >msatsToBtc * btcPrice;</span>
+<span class="cstat-no" title="statement not covered" >    return btcToUsd * usdToCurrencyRate;</span>
   }, [btcPrice, usdToCurrencyRate, amountSats]);
 &nbsp;
-  return {
+<span class="cstat-no" title="statement not covered" >  return {</span>
     symbolInPreferredCurrency: preferredCurrencyISOCode,
     amountInPreferredCurrency,
   };
@@ -160,7 +160,7 @@ export const useAmountInPreferredCurrency = ({ amountSats }: { amountSats: numbe
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-07-11T17:58:45.022Z
+                at 2025-07-22T19:25:09.209Z
             </div>
         <script src="../prettify.js"></script>
         <script>

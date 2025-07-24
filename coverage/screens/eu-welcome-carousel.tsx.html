@@ -322,7 +322,13 @@
 <a name='L257'></a><a href='#L257'>257</a>
 <a name='L258'></a><a href='#L258'>258</a>
 <a name='L259'></a><a href='#L259'>259</a>
-<a name='L260'></a><a href='#L260'>260</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L260'></a><a href='#L260'>260</a>
+<a name='L261'></a><a href='#L261'>261</a>
+<a name='L262'></a><a href='#L262'>262</a>
+<a name='L263'></a><a href='#L263'>263</a>
+<a name='L264'></a><a href='#L264'>264</a>
+<a name='L265'></a><a href='#L265'>265</a>
+<a name='L266'></a><a href='#L266'>266</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -543,6 +549,12 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -587,35 +599,35 @@
  * ZEBEDEE Wallet can not be copied and/or distributed without the express
  * permission of Zebedee, Inc. and its affiliates.
  */
-import React, { useState, useCallback } from 'react';
+import FastImage from '@d11/react-native-fast-image';
+import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
-import styled, { useTheme } from 'styled-components/native';
-import FastImage from 'react-native-fast-image';
 import { useSelector } from 'react-redux';
+import styled, { useTheme } from 'styled-components/native';
 &nbsp;
 // Components
-import { ScreenWrapperContainer } from '../containers/screenWrapper';
-import { BoldLabel, PrimaryLabel } from '../components/atoms/styled-atoms/styled';
 import { Button } from '../components/atoms/button';
+import { BoldLabel, PrimaryLabel } from '../components/atoms/styled-atoms/styled';
 import { TopPadding } from '../components/atoms/top-padding';
-import { NavBarContainer } from '../containers/nav-bar';
 import IdVerificationButton from '../components/id-verification-button';
+import { NavBarContainer } from '../containers/nav-bar';
+import { ScreenWrapperContainer } from '../containers/screenWrapper';
 &nbsp;
 // Constants
-import { spacing, typo } from '../theme';
-import { goBack, navigate } from '../router/navigation-service';
-import { HOME_ROUTE } from '../constants/routes';
 import { PRIMARY_BUTTON, TRANSPARENT_BUTTON } from '../constants/buttons';
-import { RESIZE_CONTAIN } from '../constants/image';
-import { PASS_KYC_SCREEN } from '../constants/id-verification';
 import { ICONS } from '../constants/icons';
+import { PASS_KYC_SCREEN } from '../constants/id-verification';
+import { RESIZE_CONTAIN } from '../constants/image';
+import { HOME_ROUTE } from '../constants/routes';
+import { goBack, navigate } from '../router/navigation-service';
+import { spacing, typo } from '../theme';
 &nbsp;
 // Utils
 import { toastInfo, toastSuccess } from '../utils/toast';
 &nbsp;
 // Actions
-import { fetchUser } from '../actions/user';
 import { fetchIdVerificationStatus } from '../actions/id-verification';
+import { fetchUser } from '../actions/user';
 &nbsp;
 // Hooks
 import { useAppDispatch } from '../hooks/redux';
@@ -624,8 +636,8 @@ import { useAppDispatch } from '../hooks/redux';
 import { selectIdVerified, selectUserFullname } from '../selectors/account';
 &nbsp;
 // Assets
-import btcSparkle from '../assets/images/btc-sparkle.png';
 import btcSparkleWarning from '../assets/images/btc-sparkle-warning.png';
+import btcSparkle from '../assets/images/btc-sparkle.png';
 &nbsp;
 const Wrapper = styled.ScrollView`
   background-color: ${<span class="fstat-no" title="function not covered" >({</span> theme }) =&gt; <span class="cstat-no" title="statement not covered" >theme.colors.background}</span>;
@@ -775,7 +787,7 @@ export const EuWelcomeCarouselScreen = <span class="fstat-no" title="function no
 <span class="cstat-no" title="statement not covered" >    navigate(HOME_ROUTE);</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    toastSuccess(</span>
-      'Your verification is now in progress. We will notify you shortly in the app and over email. You may still use the app while verification is processing.'
+      'Your verification is now in progress. We will notify you shortly in the app and over email. You may still use the app while verification is processing.',
     );
   };
 &nbsp;
@@ -803,9 +815,15 @@ export const EuWelcomeCarouselScreen = <span class="fstat-no" title="function no
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  return (</span>
     &lt;ScreenWrapperContainer bgColor={theme.colors.background}&gt;
-      &lt;NavBarContainer leftIconOnPress={handleGoBack} title="Back" leftIconName={ICONS.ARROW_LEFT} /&gt;
+      &lt;NavBarContainer
+        leftIconOnPress={handleGoBack}
+        title='Back'
+        leftIconName={ICONS.ARROW_LEFT}
+      /&gt;
       &lt;TopPadding /&gt;
-      &lt;Wrapper contentContainerStyle={{ paddingBottom: 20, flex: 1, paddingHorizontal: spacing.base }}&gt;
+      &lt;Wrapper
+        contentContainerStyle={{ paddingBottom: 20, flex: 1, paddingHorizontal: spacing.base }}
+      &gt;
         {renderScreen(currentScreenData)}
       &lt;/Wrapper&gt;
       &lt;BottomContainer&gt;
@@ -814,7 +832,7 @@ export const EuWelcomeCarouselScreen = <span class="fstat-no" title="function no
             verifyMeLocation={PASS_KYC_SCREEN}
             onFinish={handleIdVerificationFinish}
             onCancel={<span class="fstat-no" title="function not covered" >()</span> =&gt; <span class="cstat-no" title="statement not covered" >toastInfo('You have cancelled the ID verification process.')}</span>
-            label="Verify Now!"
+            label='Verify Now!'
             isDisabled={false}
             fullName={userFullName}
           /&gt;
@@ -829,7 +847,7 @@ export const EuWelcomeCarouselScreen = <span class="fstat-no" title="function no
           &lt;Button
             style={{ marginTop: -14 }}
             type={TRANSPARENT_BUTTON}
-            label="Verify later"
+            label='Verify later'
             onPress={handleSkip}
             labelStyles={{ color: theme.colors.textPrimary }}
           /&gt;
@@ -847,7 +865,7 @@ export const EuWelcomeCarouselScreen = <span class="fstat-no" title="function no
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-07-11T17:58:45.022Z
+                at 2025-07-22T19:25:09.209Z
             </div>
         <script src="../prettify.js"></script>
         <script>

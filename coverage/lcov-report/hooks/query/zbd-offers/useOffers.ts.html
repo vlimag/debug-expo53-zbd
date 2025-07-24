@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">45.45% </span>
+                <span class="strong">4.54% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>10/22</span>
+                <span class='fraction'>1/22</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">42.85% </span>
+                <span class="strong">0% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>9/21</span>
+                <span class='fraction'>0/21</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">50% </span>
+                <span class="strong">0% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>3/6</span>
+                <span class='fraction'>0/6</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">47.61% </span>
+                <span class="strong">4.76% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>10/21</span>
+                <span class='fraction'>1/21</span>
             </div>
         
             
@@ -190,13 +190,13 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -226,9 +226,9 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -242,16 +242,16 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -281,7 +281,7 @@ import { FeaturesEnum } from '../../../constants/analytics';
 // Types
 import { AppSortOptions } from '../../../types/earn/zbd-offers';
 &nbsp;
-export const useOffers = ({
+export const useOffers = <span class="fstat-no" title="function not covered" >({</span>
   searchParams,
 }: {
   searchParams?: {
@@ -289,13 +289,13 @@ export const useOffers = ({
     sort?: AppSortOptions | null;
   };
 }) =&gt; {
-  const sortOptions = [AppSortOptions.HighestReward, AppSortOptions.LowestReward];
+  const sortOptions = <span class="cstat-no" title="statement not covered" >[AppSortOptions.HighestReward, AppSortOptions.LowestReward];</span>
 &nbsp;
-  const totalPagesRef = useRef&lt;number | null&gt;(null);
-  const { offersCategories, isLoadingCategories } = useOffersCategories();
+  const totalPagesRef = <span class="cstat-no" title="statement not covered" >useRef&lt;number | null&gt;(null);</span>
+  const { offersCategories, isLoadingCategories } = <span class="cstat-no" title="statement not covered" >useOffersCategories();</span>
 &nbsp;
-  const fetchOffers = async ({ pageParam = 0 }: { pageParam?: number }) =&gt; {
-    const [error, result] = await zebe(
+  const fetchOffers = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >as</span>ync ({ pageParam = <span class="branch-0 cbranch-no" title="branch not covered" >0 </span>}: { pageParam?: number }) =&gt; {</span>
+    const [error, result] = <span class="cstat-no" title="statement not covered" >await zebe(</span>
       getZbdOffers({
         currentPage: pageParam,
         totalPages: totalPagesRef.current ?? undefined,
@@ -325,9 +325,9 @@ export const useOffers = ({
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useInfiniteQuery({
+  } = <span class="cstat-no" title="statement not covered" >useInfiniteQuery({</span>
     queryKey: [GET_OFFERS, searchParams?.category, searchParams?.sort],
-    queryFn: async ({ pageParam }) =&gt; fetchOffers({ pageParam }),
+    queryFn: <span class="fstat-no" title="function not covered" >as</span>ync ({ pageParam }) =&gt; <span class="cstat-no" title="statement not covered" >fetchOffers({ pageParam }),</span>
 &nbsp;
     getNextPageParam: <span class="fstat-no" title="function not covered" >(l</span>astPage) =&gt; {
       const { currentPage = <span class="branch-0 cbranch-no" title="branch not covered" >0,</span> totalPages = <span class="branch-0 cbranch-no" title="branch not covered" >0 </span>} = <span class="cstat-no" title="statement not covered" >lastPage?.data?.data || {};</span>
@@ -341,7 +341,7 @@ export const useOffers = ({
   });
 &nbsp;
   const allOffersWithSession =
-    offersData?.pages?.flatMap(<span class="fstat-no" title="function not covered" >(p</span>age) =&gt; {
+<span class="cstat-no" title="statement not covered" >    offersData?.pages?.flatMap(<span class="fstat-no" title="function not covered" >(p</span>age) =&gt; {</span>
       const sessionId = <span class="cstat-no" title="statement not covered" >page?.data?.data?.sessionId;</span>
       const offers = <span class="cstat-no" title="statement not covered" >page?.data?.data?.offers ?? [];</span>
 <span class="cstat-no" title="statement not covered" >      return offers.map(<span class="fstat-no" title="function not covered" >(o</span>ffer: any) =&gt; (<span class="cstat-no" title="statement not covered" >{</span></span>
@@ -350,14 +350,14 @@ export const useOffers = ({
       }));
     }) ?? [];
 &nbsp;
-  return {
+<span class="cstat-no" title="statement not covered" >  return {</span>
     offersCategories,
     isFetchingNextPage,
     sortOptionsOffers: sortOptions,
     pageSize: (offersData?.pages?.[0] as { pageSize?: number })?.pageSize ?? 28,
     regularOffersFilteredAndSorted: allOffersWithSession,
-    isLoadingOffers: offersIsLoading || <span class="branch-1 cbranch-no" title="branch not covered" >isLoadingCategories,</span>
-    fetchNextPage: hasNextPage ? <span class="branch-0 cbranch-no" title="branch not covered" >fetchNextPage </span>: undefined,
+    isLoadingOffers: offersIsLoading || isLoadingCategories,
+    fetchNextPage: hasNextPage ? fetchNextPage : undefined,
   };
 };
 &nbsp;</pre></td></tr></table></pre>
@@ -367,7 +367,7 @@ export const useOffers = ({
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-07-11T17:58:45.446Z
+                at 2025-07-22T19:25:09.714Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

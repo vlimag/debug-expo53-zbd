@@ -1,33 +1,24 @@
-import moment from 'moment';
 import { TROG } from '@env';
-import { Platform, AppState } from 'react-native';
-import { authorize } from 'react-native-app-auth';
 import { appleAuth } from '@invertase/react-native-apple-authentication';
+import moment from 'moment';
+import { AppState, Platform } from 'react-native';
+import { authorize } from 'react-native-app-auth';
 
 // Services
-import CacheService from '../services/cache';
 import { postOAuth, setJWTTokenStorage } from '../services/api';
+import CacheService from '../services/cache';
 import { setOAuth2JWTTokenStorage } from '../services/oauth2-api';
 
 // Actions
+import { setIsCheckingOnboarding } from './app-setting';
 import { fetchWallet } from './fetch-wallet';
 import { registerUserFCMToken } from './register-fcm';
-import { setIsCheckingOnboarding } from './app-setting';
 import { setValidateUserId2FA, setValidateUserSession2FA } from './two-factor-auth';
 
 // Config & Constants
-import {
-  APPLE_TYPE,
-  EMAIL_EXIST_MSG,
-  USE_DIFFERENT_METHOD,
-  BITSTAMP_TYPE,
-  DAILY_LIMIT,
-  API_RATE_LIMIT,
-  UNSUPPORTED_REGION_WAF_RESPONSE,
-} from '../constants/auth';
+import { E2E_BYPASS_VERIFY_EMAIL } from '../../e2e/test/constants';
+import { prodEnv } from '../config/env';
 import { OAUTH_CONFIG } from '../config/oauth';
-import { PLATFORM_ANDROID } from '../constants/platform';
-import { TWO_FACTOR_LOGIN_ROUTE, LOGIN_FAIL_ROUTE, OAUTH_ISSUE_ROUTE } from '../constants/routes';
 import {
   CLEAR_AUTH_STATUS,
   OAUTH_ERROR,
@@ -37,34 +28,43 @@ import {
 } from '../constants/actions';
 import { AUTH_ERR_CLIENT_ACTION, AUTH_ERR_CLIENT_ROUTE } from '../constants/analytics';
 import {
+  API_RATE_LIMIT,
+  APPLE_TYPE,
+  BITSTAMP_TYPE,
+  DAILY_LIMIT,
+  EMAIL_EXIST_MSG,
+  UNSUPPORTED_REGION_WAF_RESPONSE,
+  USE_DIFFERENT_METHOD,
+} from '../constants/auth';
+import {
   CANNOT_SERVE_USERS_IN_YOUR_REGION,
-  READABLE_USE_DIFFERENT_METHOD,
   FEATURE_UNAVAILABLE,
+  READABLE_USE_DIFFERENT_METHOD,
   UNABLE_TO_AUTHENTICATE,
 } from '../constants/messages';
-import { prodEnv } from '../config/env';
-import { E2E_BYPASS_VERIFY_EMAIL } from '../../e2e/test/constants';
+import { PLATFORM_ANDROID } from '../constants/platform';
+import { LOGIN_FAIL_ROUTE, OAUTH_ISSUE_ROUTE, TWO_FACTOR_LOGIN_ROUTE } from '../constants/routes';
 
 // Types
-import type { Action, ThunkAction, Dispatch, GetState } from '../types/redux';
-import type { UserType } from '../types/account/user';
 import { OAUTH_TYPE } from '../types/account/oauth';
+import type { UserType } from '../types/account/user';
 import { BlockedErrorCodes, type ErrorType } from '../types/error';
+import type { Action, Dispatch, GetState, ThunkAction } from '../types/redux';
 
 // Utils
-import { storeLocation } from '../utils/location';
+import { navigate } from '../router/navigation-service';
+import { newRelicLog, NewRelicLogLevel } from '../services/new-relic';
+import { getE2EOAuthData, shouldApplyE2EMocks, shouldApplyE2EMocksWithEmail } from '../utils/e2e-tests';
 import { isAttestationAuthError } from '../utils/is-attestation-auth-error';
+import { saveLastLogin } from '../utils/last-login';
+import { storeLocation } from '../utils/location';
 import { fetchOauthUserEmail } from '../utils/oauth';
-import { zebe } from '../utils/zebe';
+import { setShowTerms } from '../utils/terms';
+import { toastError } from '../utils/toast';
 import { localSaveToken } from '../utils/token';
 import { getUniqueDeviceId } from '../utils/unique-id';
-import { navigate } from '../router/navigation-service';
-import { toastError } from '../utils/toast';
 import { fullNameObjToString, handleUserInitData } from '../utils/user';
-import { saveLastLogin } from '../utils/last-login';
-import { setShowTerms } from '../utils/terms';
-import { getE2EOAuthData, shouldApplyE2EMocks, shouldApplyE2EMocksWithEmail } from '../utils/e2e-tests';
-import { newRelicLog, NewRelicLogLevel } from '../services/new-relic';
+import { zebe } from '../utils/zebe';
 
 export const oauthError = (error: ErrorType, data: { email: string } | null, oauthProvider: string): Action => ({
   type: OAUTH_ERROR,
@@ -174,14 +174,15 @@ export const oauth =
             authorizeParams.androidAllowCustomBrowsers = ['chrome'];
             authorizeParams.dangerouslyAllowInsecureHttpRequests = true;
           }
-
           /* eslint-disable no-await-in-loop */
           while (AppState.currentState !== 'active') {
             await new Promise((resolve) => setTimeout(resolve, 100));
           }
 
           /* eslint-disable no-await-in-loop */
+          console.log('TESTTTTTT')
           authResult = await authorize(authorizeParams);
+          console.log('TESTTTTTT 2')
           userEmail = await fetchOauthUserEmail(authResult.accessToken);
         } catch (error) {
           __DEV__ && console.log('Error signing innnnn:', error);

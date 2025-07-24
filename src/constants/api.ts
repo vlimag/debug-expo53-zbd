@@ -4,15 +4,15 @@ import { CONFIG_ENV } from '../config/env';
 
 export const Z_CLIENT_MOBILE_WALLET = 'mobile-wallet';
 
-export const USER_AGENT = `ZEBEDEE-App/${version} ${Platform.OS}`;
+export const getUserAgent = () => `ZEBEDEE-App/${version} ${Platform.OS}`;
 
-export const DEFAULT_HEADERS = {
+export const getDefaultHeaders = () => ({
   'Content-Type': 'application/json',
   Accept: 'application/json',
-  'User-Agent': USER_AGENT,
+  'User-Agent': getUserAgent(),
   'z-client': Z_CLIENT_MOBILE_WALLET,
   'z-client-version': version,
-};
+});
 
 export const authorizedRoutes = [CONFIG_ENV.MY_USER_ENDPOINT, CONFIG_ENV.MY_WALLET_ENDPOINT];
 

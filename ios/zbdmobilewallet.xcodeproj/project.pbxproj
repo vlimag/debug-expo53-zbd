@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 63;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -38,14 +38,15 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		1380706EA61569DE8F861129 /* zbdmobilewalletQa.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = zbdmobilewalletQa.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1380706EA61569DE8F861129 /* ZBD QA.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ZBD QA.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		1747D621665881D10D5708E3 /* Pods_AllZBDWallet_zbdmobilewalletDev.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_AllZBDWallet_zbdmobilewalletDev.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		19D2C4A8918192DF5135D5E0 /* zbdmobilewallet.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = zbdmobilewallet.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		19D2C4A8918192DF5135D5E0 /* ZBD.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ZBD.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1E31F9EEF5C5533D86D4CC9E /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-AllZBDWallet-zbdmobilewalletPreview/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
-		288501E45D5BF9D4B769006B /* zbdmobilewalletPreview.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = zbdmobilewalletPreview.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		288501E45D5BF9D4B769006B /* ZBD PREVIEW.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ZBD PREVIEW.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		4A425343A41EFAFE0D9A897B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		4A5960B25F1335200BC15E9B /* zbdmobilewallet.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = zbdmobilewallet.entitlements; sourceTree = "<group>"; };
 		4AB33F1AEEDB82F8E43FF055 /* Pods-AllZBDWallet-zbdmobilewalletDev.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-AllZBDWallet-zbdmobilewalletDev.release.xcconfig"; path = "Target Support Files/Pods-AllZBDWallet-zbdmobilewalletDev/Pods-AllZBDWallet-zbdmobilewalletDev.release.xcconfig"; sourceTree = "<group>"; };
+		4E06C9AC2E2FEE6D0003AB24 /* RNAppAuthBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RNAppAuthBridge.h; sourceTree = "<group>"; };
 		5C4AE14A1434E0A9FFC07314 /* Pods_AllZBDWallet_zbdmobilewalletPreview.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_AllZBDWallet_zbdmobilewalletPreview.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		5F32DE3A8524F34481787ADD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		61FA84EF37F6298310DAAB56 /* zbdmobilewallet-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "zbdmobilewallet-Bridging-Header.h"; sourceTree = "<group>"; };
@@ -56,8 +57,8 @@
 		94B7D30F8A0ED3A4AF66EAF7 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-AllZBDWallet-zbdmobilewallet/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		9A3D05916C8341EA8B605645 /* Pods_AllZBDWallet_zbdmobilewallet.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_AllZBDWallet_zbdmobilewallet.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		9BE8FF8E6AC643C49B222C78 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-AllZBDWallet-zbdmobilewalletDev/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
-		A244B2E363134720BAF7C63E /* zbdmobilewalletDev.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = zbdmobilewalletDev.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		B7A0CD3AA37DEF102E6BF32D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A244B2E363134720BAF7C63E /* ZBD DEV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ZBD DEV.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		B7A0CD3AA37DEF102E6BF32D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		BF08B74DC6156FBB62748826 /* Pods_AllZBDWallet_zbdmobilewalletQa.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_AllZBDWallet_zbdmobilewalletQa.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		CA9765CCD127647A476BA68C /* Pods-AllZBDWallet-zbdmobilewallet.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-AllZBDWallet-zbdmobilewallet.debug.xcconfig"; path = "Target Support Files/Pods-AllZBDWallet-zbdmobilewallet/Pods-AllZBDWallet-zbdmobilewallet.debug.xcconfig"; sourceTree = "<group>"; };
 		CF4F707D4AD013F240598A89 /* Pods-AllZBDWallet-zbdmobilewalletPreview.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-AllZBDWallet-zbdmobilewalletPreview.release.xcconfig"; path = "Target Support Files/Pods-AllZBDWallet-zbdmobilewalletPreview/Pods-AllZBDWallet-zbdmobilewalletPreview.release.xcconfig"; sourceTree = "<group>"; };
@@ -118,6 +119,7 @@
 		355F330218F90324462F7439 /* zbdmobilewallet */ = {
 			isa = PBXGroup;
 			children = (
+				4E06C9AC2E2FEE6D0003AB24 /* RNAppAuthBridge.h */,
 				4A425343A41EFAFE0D9A897B /* AppDelegate.swift */,
 				D2A186FA80698B8C061298AE /* Images.xcassets */,
 				5F32DE3A8524F34481787ADD /* Info.plist */,
@@ -142,7 +144,6 @@
 				7D98B3ABCBFD0280708F7C77 /* Pods-AllZBDWallet-zbdmobilewalletQa.debug.xcconfig */,
 				860D80AB78835A1DD56329F8 /* Pods-AllZBDWallet-zbdmobilewalletQa.release.xcconfig */,
 			);
-			name = Pods;
 			path = Pods;
 			sourceTree = "<group>";
 		};
@@ -189,10 +190,10 @@
 		D5D84615494B8FD3CC971BB6 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				19D2C4A8918192DF5135D5E0 /* zbdmobilewallet.app */,
-				A244B2E363134720BAF7C63E /* zbdmobilewalletDev.app */,
-				288501E45D5BF9D4B769006B /* zbdmobilewalletPreview.app */,
-				1380706EA61569DE8F861129 /* zbdmobilewalletQa.app */,
+				19D2C4A8918192DF5135D5E0 /* ZBD.app */,
+				A244B2E363134720BAF7C63E /* ZBD DEV.app */,
+				288501E45D5BF9D4B769006B /* ZBD PREVIEW.app */,
+				1380706EA61569DE8F861129 /* ZBD QA.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -241,7 +242,7 @@
 			);
 			name = zbdmobilewalletDev;
 			productName = zbdmobilewalletDev;
-			productReference = A244B2E363134720BAF7C63E /* zbdmobilewalletDev.app */;
+			productReference = A244B2E363134720BAF7C63E /* ZBD DEV.app */;
 			productType = "com.apple.product-type.application";
 		};
 		6B5FB7F3C61BF215F83FE98A /* zbdmobilewalletPreview */ = {
@@ -263,7 +264,7 @@
 			);
 			name = zbdmobilewalletPreview;
 			productName = zbdmobilewalletPreview;
-			productReference = 288501E45D5BF9D4B769006B /* zbdmobilewalletPreview.app */;
+			productReference = 288501E45D5BF9D4B769006B /* ZBD PREVIEW.app */;
 			productType = "com.apple.product-type.application";
 		};
 		751908A042B217C8C813C0AE /* zbdmobilewallet */ = {
@@ -285,7 +286,7 @@
 			);
 			name = zbdmobilewallet;
 			productName = zbdmobilewallet;
-			productReference = 19D2C4A8918192DF5135D5E0 /* zbdmobilewallet.app */;
+			productReference = 19D2C4A8918192DF5135D5E0 /* ZBD.app */;
 			productType = "com.apple.product-type.application";
 		};
 		D1D5A64E87C0DA53A8EE8C68 /* zbdmobilewalletQa */ = {
@@ -307,7 +308,7 @@
 			);
 			name = zbdmobilewalletQa;
 			productName = zbdmobilewalletQa;
-			productReference = 1380706EA61569DE8F861129 /* zbdmobilewalletQa.app */;
+			productReference = 1380706EA61569DE8F861129 /* ZBD QA.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -320,19 +321,15 @@
 				LastUpgradeCheck = 1400;
 				TargetAttributes = {
 					4C5C309DCE28FF5EF0F2141F = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					6B5FB7F3C61BF215F83FE98A = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					751908A042B217C8C813C0AE = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					D1D5A64E87C0DA53A8EE8C68 = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -347,7 +344,6 @@
 			);
 			mainGroup = DB2326FCE47BCA5712DA322E;
 			minimizedProjectReferenceProxies = 1;
-			preferredProjectObjectVersion = 70;
 			productRefGroup = D5D84615494B8FD3CC971BB6 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -831,7 +827,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = A6292NA9TR;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = "Production-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
@@ -844,6 +840,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = io.zebedee.wallet;
 				PRODUCT_NAME = ZBD;
 				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/zbdmobilewallet/zbdmobilewallet-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -915,10 +912,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
@@ -938,7 +932,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = A6292NA9TR;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = "Qa-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
@@ -951,6 +945,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = io.zebedee.qa.wallet;
 				PRODUCT_NAME = "ZBD QA";
 				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/zbdmobilewallet/zbdmobilewallet-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -965,7 +960,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = A6292NA9TR;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = "Preview-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
@@ -978,6 +973,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = io.zebedee.preview.wallet;
 				PRODUCT_NAME = "ZBD PREVIEW";
 				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/zbdmobilewallet/zbdmobilewallet-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -992,7 +988,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = A6292NA9TR;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = "Dev-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
@@ -1005,6 +1001,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = io.zebedee.dev.wallet;
 				PRODUCT_NAME = "ZBD DEV";
 				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/zbdmobilewallet/zbdmobilewallet-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -1019,7 +1016,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = A6292NA9TR;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = "Preview-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
@@ -1032,6 +1029,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = io.zebedee.preview.wallet;
 				PRODUCT_NAME = "ZBD PREVIEW";
 				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/zbdmobilewallet/zbdmobilewallet-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -1046,7 +1044,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = A6292NA9TR;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = "Production-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
@@ -1059,6 +1057,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = io.zebedee.wallet;
 				PRODUCT_NAME = ZBD;
 				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/zbdmobilewallet/zbdmobilewallet-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -1123,10 +1122,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
@@ -1146,7 +1142,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = A6292NA9TR;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = "Dev-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
@@ -1159,6 +1155,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = io.zebedee.dev.wallet;
 				PRODUCT_NAME = "ZBD DEV";
 				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/zbdmobilewallet/zbdmobilewallet-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -1173,7 +1170,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = A6292NA9TR;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = "Qa-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
@@ -1186,6 +1183,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = io.zebedee.qa.wallet;
 				PRODUCT_NAME = "ZBD QA";
 				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/zbdmobilewallet/zbdmobilewallet-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

@@ -5,14 +5,19 @@
  * permission of Zebedee, Inc. and its affiliates.
  */
 import axios, { AxiosResponse } from 'axios';
-import { DEFAULT_HEADERS } from '../constants/api';
+import { getDefaultHeaders } from '../constants/api';
 import { CONFIG_ENV } from '../config/env';
 import { baseGet } from './base';
 import type { BaseResponse } from '../types/services/responses';
 
 export const api: any = axios.create({
   baseURL: CONFIG_ENV.PUBLIC_API_BASE_URL,
-  headers: DEFAULT_HEADERS,
+});
+
+// Set headers using interceptor to evaluate at runtime
+api.interceptors.request.use((config) => {
+  config.headers = { ...config.headers, ...getDefaultHeaders() };
+  return config;
 });
 // Gets User information from a gamertag
 export const getUserByGamertag = (gamertag: string): Promise<AxiosResponse<BaseResponse<Record<string, any>>>> =>

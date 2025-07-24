@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">13.79% </span>
+                <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>4/29</span>
+                <span class='fraction'>0/29</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">16% </span>
+                <span class="strong">0% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>4/25</span>
+                <span class='fraction'>0/25</span>
             </div>
         
             
@@ -201,7 +201,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">21x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -212,18 +212,18 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">21x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">21x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">21x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -281,7 +281,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import styled from 'styled-components/native';
-import FastImage from 'react-native-fast-image';
+import FastImage from '@d11/react-native-fast-image';
 import { useSelector } from 'react-redux';
 import moment from 'moment';
 import { TouchableOpacity } from 'react-native-gesture-handler';
@@ -309,7 +309,7 @@ import { Icon } from '../icon';
 // Assets
 import alertIcon from '../../assets/images/icons/alert.png';
 &nbsp;
-const Wrapper = styled.View`
+const Wrapper = <span class="cstat-no" title="statement not covered" >styled.View`</span>
   border-radius: 57px;
   background-color: ${<span class="fstat-no" title="function not covered" >({</span> theme }) =&gt; (<span class="cstat-no" title="statement not covered" >theme.type === DARK_THEME ? theme.colors.background7 : colors.white)</span>};
   height: 48px;
@@ -320,18 +320,18 @@ const Wrapper = styled.View`
   padding: 0px 20px 0px 10px;
 `;
 &nbsp;
-const InnerWrapper = styled.View`
+const InnerWrapper = <span class="cstat-no" title="statement not covered" >styled.View`</span>
   flex-direction: row;
   gap: 10px;
   align-items: center;
 `;
 &nbsp;
-const Text = styled.Text`
+const Text = <span class="cstat-no" title="statement not covered" >styled.Text`</span>
   color: ${<span class="fstat-no" title="function not covered" >({</span> theme }) =&gt; <span class="cstat-no" title="statement not covered" >theme.colors.textPrimary}</span>;
   font-size: ${typo.size.tiny}px;
 `;
 &nbsp;
-export const AdjoeMovedInfo = memo(<span class="fstat-no" title="function not covered" >()</span> =&gt; {
+export const AdjoeMovedInfo = <span class="cstat-no" title="statement not covered" >memo(<span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
   const theme = <span class="cstat-no" title="statement not covered" >useTheme();</span>
   const userId = <span class="cstat-no" title="statement not covered" >useSelector(selectAccountUserId);</span>
   const accountCreatedAt = <span class="cstat-no" title="statement not covered" >useSelector(selectAccountCreatedAt);</span>
@@ -394,7 +394,7 @@ export const AdjoeMovedInfo = memo(<span class="fstat-no" title="function not co
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-04-11T17:24:36.502Z
+                at 2025-07-22T19:25:09.209Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

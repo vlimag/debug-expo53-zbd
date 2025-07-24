@@ -1,19 +1,19 @@
-import styled, { useTheme } from 'styled-components/native';
 import React, { memo, useCallback } from 'react';
-import { useSelector } from 'react-redux';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Platform } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSelector } from 'react-redux';
+import styled, { useTheme } from 'styled-components/native';
 
 // Selectors
 import { selectPayRequestAction } from '../selectors/appSetting';
 import { selectWalletStateConfig } from '../selectors/wallet';
 
 // Constants
-import { typo } from '../theme';
-import { PLATFORM_IOS } from '../constants/platform';
-import { newIconRoutes, tabIcons } from '../constants/navigation';
-import { BOTTOM_TAB_NAVIGATION_ID } from '../constants/tests';
 import { RESTRICTED_FEATURES } from '../constants/compliance';
+import { newIconRoutes, tabIcons } from '../constants/navigation';
+import { PLATFORM_IOS } from '../constants/platform';
+import { BOTTOM_TAB_NAVIGATION_ID } from '../constants/tests';
+import { typo } from '../theme';
 
 // Components
 import { PrimaryLabel } from '../components/atoms/styled-atoms/styled';
@@ -28,7 +28,7 @@ const SafeTabBarView = styled.SafeAreaView<{ $bitcoinMenu: boolean; $screenWidth
   left: 0;
   width: ${({ $screenWidth }) => $screenWidth}px;
   position: absolute;
-  bottom: 0px;
+  bottom: -${({ $bottom }) => $bottom || 0}px;
   height: ${({ $bottom, $bitcoinMenu }) =>
     (PLATFORM_IOS === Platform.OS ? $bottom + 45 : $bottom + 63) + ($bitcoinMenu ? 55 : 0)}px;
 `;
@@ -36,6 +36,7 @@ const SafeTabBarView = styled.SafeAreaView<{ $bitcoinMenu: boolean; $screenWidth
 const TabBar = styled.View<{ $bitcoinMenu: boolean }>`
   height: ${({ $bottom, $bitcoinMenu }) => $bottom + 63 + ($bitcoinMenu ? 55 : 0)}px;
   padding-bottom: ${({ $bottom }) => $bottom || 0}px;
+  margin-bottom: ${({ $bottom }) => $bottom ? -$bottom - 12 : 0}px;
   border-top-color: ${({ $theme }) => $theme.colors.navbarBorderBottom};
   display: flex;
   border-top-width: 1px;

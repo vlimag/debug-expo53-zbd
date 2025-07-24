@@ -224,7 +224,11 @@
 <a name='L159'></a><a href='#L159'>159</a>
 <a name='L160'></a><a href='#L160'>160</a>
 <a name='L161'></a><a href='#L161'>161</a>
-<a name='L162'></a><a href='#L162'>162</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L162'></a><a href='#L162'>162</a>
+<a name='L163'></a><a href='#L163'>163</a>
+<a name='L164'></a><a href='#L164'>164</a>
+<a name='L165'></a><a href='#L165'>165</a>
+<a name='L166'></a><a href='#L166'>166</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -269,6 +273,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -330,6 +335,9 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -385,28 +393,28 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React, { ReactNode } from 'react';
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import FastImage from '@d11/react-native-fast-image';
+import React, { ReactNode } from 'react';
 import { View, ViewStyle } from 'react-native';
-import styled from 'styled-components/native';
-import FastImage from 'react-native-fast-image';
 import { useSelector } from 'react-redux';
+import styled from 'styled-components/native';
 &nbsp;
 // Utils
 import { navigate } from '../router/navigation-service';
 &nbsp;
 // Assets
 import friendsBanner from '../assets/images/referrals/fatties-2.png';
-import zbdLogoLight from '../assets/images/zbd-sparkles-light.png';
 import zbdLogoDark from '../assets/images/zbd-sparkles-dark.png';
+import zbdLogoLight from '../assets/images/zbd-sparkles-light.png';
 &nbsp;
 // Constants
-import { DARK_THEME } from '../constants/themes';
 import { AFFILIATE_ROUTE } from '../constants/routes';
-import { spacing, colors, typo } from '../theme';
+import { DARK_THEME } from '../constants/themes';
+import { colors, spacing, typo } from '../theme';
 &nbsp;
 // Hooks
-import { useScreen } from '../hooks/useScreen';
 import { SETTINGS_AFFILIATE_WRAPPER_ID } from '../constants/tests';
+import { useScreen } from '../hooks/useScreen';
 &nbsp;
 // Selectors
 import { selectTheme } from '../selectors/theme';
@@ -415,9 +423,9 @@ import { selectTheme } from '../selectors/theme';
 import { useAds } from '../hooks/query/useAds';
 &nbsp;
 // Components
+import { AnimatedTouchable } from './animated-touchable';
 import { Button } from './atoms/button';
 import { PrimaryLabel } from './atoms/styled-atoms/styled';
-import { AnimatedTouchable } from './animated-touchable';
 &nbsp;
 // Types
 import { ButtonTypes } from '../types/components/atoms/button';
@@ -431,7 +439,8 @@ type Props = {
 &nbsp;
 const Container = styled.View`
   border-radius: ${spacing.base}px;
-  background-color: ${({ theme }) =&gt; (theme.type === DARK_THEME ? <span class="branch-0 cbranch-no" title="branch not covered" >theme.colors.background7 </span>: colors.white)};
+  background-color: ${({ theme }) =&gt;
+    theme.type === DARK_THEME ? <span class="branch-0 cbranch-no" title="branch not covered" >theme.colors.background7 </span>: colors.white};
   padding: ${spacing.base * 3}px;
 `;
 &nbsp;
@@ -502,11 +511,14 @@ export const ReferralBannerTwo = ({ addon, pressable, buttonCta, styles }: Props
           &lt;/TitleInnerWrapper&gt;
           &lt;Title&gt;with Benefits&lt;/Title&gt;
         &lt;/View&gt;
-        &lt;ImageTwo source={friendsBanner} style={{ width: friendsBannerWidth, height: friendsBannerWidth / 1.526 }} /&gt;
+        &lt;ImageTwo
+          source={friendsBanner}
+          style={{ width: friendsBannerWidth, height: friendsBannerWidth / 1.526 }}
+        /&gt;
       &lt;/TitleWrapper&gt;
       &lt;Description&gt;
-        Get a &lt;DescriptionBold&gt;20% match&lt;/DescriptionBold&gt; of your friends earnings! Invite 5 friends and get a{' '}
-        &lt;DescriptionBold&gt;30% match&lt;/DescriptionBold&gt;!
+        Get a &lt;DescriptionBold&gt;20% match&lt;/DescriptionBold&gt; of your friends earnings! Invite 5
+        friends and get a &lt;DescriptionBold&gt;30% match&lt;/DescriptionBold&gt;!
       &lt;/Description&gt;
       {adsConfig?.fwb_banner_img &amp;&amp; (
 <span class="branch-1 cbranch-no" title="branch not covered" >        &lt;FwbBannerImage</span>
@@ -518,7 +530,7 @@ export const ReferralBannerTwo = ({ addon, pressable, buttonCta, styles }: Props
         &lt;Button
           type={ButtonTypes.MAGIC_BLUE_BUTTON}
           wrapperStyles={{ marginTop: spacing.base * 2.5 }}
-          label="Invite friends"
+          label='Invite friends'
           onPress={handleNavigateAffiliate}
         /&gt;
       )}
@@ -553,7 +565,7 @@ export const ReferralBannerTwo = ({ addon, pressable, buttonCta, styles }: Props
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-07-11T17:58:45.446Z
+                at 2025-07-22T19:25:09.714Z
             </div>
         <script src="../prettify.js"></script>
         <script>

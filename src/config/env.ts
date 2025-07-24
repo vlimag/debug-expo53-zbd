@@ -177,8 +177,12 @@ export const CONFIG_ENV = {
   STATEMENTS: '/account-statements',
 
   // CPX Research
-  CPX_APP_ID: isAndroid ? '24918' : '24852',
-  CPX_APP_HASH: isAndroid ? 'iupChg3I8zpNG7Qgva5PDFUY8hEJjpdd' : 'EixE8hV6rsM2OpVzXb9iyoKUPzeugwh4',
+  get CPX_APP_ID() {
+    return isAndroid ? '24918' : '24852';
+  },
+  get CPX_APP_HASH() {
+    return isAndroid ? 'iupChg3I8zpNG7Qgva5PDFUY8hEJjpdd' : 'EixE8hV6rsM2OpVzXb9iyoKUPzeugwh4';
+  },
 
   // Adgem
   ADGEM_URL: 'https://api.adgem.com/v1/wall?',
@@ -315,11 +319,15 @@ export const CONFIG_ENV = {
   GOOGLE_ANDROID_CLIENT_ID_E2E: '27325081412-87vr33qoitku1o02h43gfmmpbi9qdogu.apps.googleusercontent.com',
 
   // HUBDB
-  HUB_DB_DISCOVER_BITCOIN_GAMES_ID: Platform.OS === PLATFORM_ANDROID ? '7070634' : '20137871',
+  get HUB_DB_DISCOVER_BITCOIN_GAMES_ID() {
+    return Platform.OS === PLATFORM_ANDROID ? '7070634' : '20137871';
+  },
   HUB_DB_DISCOVER_PROMO_ID: '7406140',
   HUB_DB_ALL_APPS: '7064864',
   HUB_DB_BLOG: '7406139',
-  HUB_DB_EARN_TAB: isAndroid ? '17587367' : '17585437',
+  get HUB_DB_EARN_TAB() {
+    return isAndroid ? '17587367' : '17585437';
+  },
   HUB_DB_BITLABS_LEADERBOARD: '7469167',
   HUB_DB_EARN_PROMOS: isQaApp ? '15681548' : '14757512',
 
@@ -351,8 +359,9 @@ export const CONFIG_ENV = {
   ADJOE_SDK_ANDROID_HASH: '792045ad811a83007b470badba338118',
   ADJOE_SDK_IOS_HASH: '13ba88f97647a00ebb9702ed40f605ae',
   BITLABS_API_TOKEN: !isProd ? '3f89b104-2877-4c65-9ea7-f18cf178cd69' : '966b75d5-780f-41a0-8bcd-09094b716259',
-  TAP_RESEARCH_API_TOKEN:
-    Platform.OS === PLATFORM_ANDROID ? 'a8edc8eba1f307370e427b7b7002afdb' : '9a6c76f60c7e37cd4c07851f0a50c840',
+  get TAP_RESEARCH_API_TOKEN() {
+    return Platform.OS === PLATFORM_ANDROID ? 'a8edc8eba1f307370e427b7b7002afdb' : '9a6c76f60c7e37cd4c07851f0a50c840';
+  },
   // Versions
   VERSION_ENV: 'prod',
 
@@ -377,15 +386,20 @@ export const CONFIG_ENV = {
   // Banxa Buy BTC
   BANXA_GET_QUOTE: '/moonpay/get-quote',
 
-  TYR_API_KEY: Platform.OS === PLATFORM_IOS ? '345e94afa8f944fd9cbc0040567bef1a' : '5c01c8799f7a49839d16ac77f142e497',
-  TYR_API_SECRET:
-    Platform.OS === PLATFORM_IOS
+  get TYR_API_KEY() {
+    return Platform.OS === PLATFORM_IOS ? '345e94afa8f944fd9cbc0040567bef1a' : '5c01c8799f7a49839d16ac77f142e497';
+  },
+  get TYR_API_SECRET() {
+    return Platform.OS === PLATFORM_IOS
       ? 'df6748f3c0aad41d75a2c0fdf02bb68cc09e62e07b84a906066df662c91705377eab53a1a775d8796ac20058c364a7a719bcb5ad6a388ac4c67d0614c23dbff6'
-      : '94f8e99e1306e9f5323e8ae5a8086b4f2caf0ab5cda1e46c107ea28b1fe1c2b10c858f0a773433b840f422bfbe7940e05bec6b2aed35373a1c4362886a63779e',
+      : '94f8e99e1306e9f5323e8ae5a8086b4f2caf0ab5cda1e46c107ea28b1fe1c2b10c858f0a773433b840f422bfbe7940e05bec6b2aed35373a1c4362886a63779e';
+  },
 
   // Mychips (by MAF)
   MYCHIPS_API_KEY: '4a0d50a8788f428188067222acb2d597',
-  MYCHIPS_AD_UNIT: isAndroid ? '1b68be57-9501-41db-a424-1ae0d25a2727' : '72adfe13-b3cc-4c4e-bb9c-d26bfa6bcdad',
+  get MYCHIPS_AD_UNIT() {
+    return isAndroid ? '1b68be57-9501-41db-a424-1ae0d25a2727' : '72adfe13-b3cc-4c4e-bb9c-d26bfa6bcdad';
+  },
 
   LOGROCKET_SLUG: 'e40zgm/zbd',
 };

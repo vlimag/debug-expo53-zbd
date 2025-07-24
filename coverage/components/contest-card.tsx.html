@@ -305,7 +305,12 @@
 <a name='L240'></a><a href='#L240'>240</a>
 <a name='L241'></a><a href='#L241'>241</a>
 <a name='L242'></a><a href='#L242'>242</a>
-<a name='L243'></a><a href='#L243'>243</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L243'></a><a href='#L243'>243</a>
+<a name='L244'></a><a href='#L244'>244</a>
+<a name='L245'></a><a href='#L245'>245</a>
+<a name='L246'></a><a href='#L246'>246</a>
+<a name='L247'></a><a href='#L247'>247</a>
+<a name='L248'></a><a href='#L248'>248</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -547,33 +552,38 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React from 'react';
-import styled from 'styled-components/native';
-import FastImage from 'react-native-fast-image';
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import FastImage from '@d11/react-native-fast-image';
+import React from 'react';
 import { Linking } from 'react-native';
+import styled from 'styled-components/native';
 &nbsp;
 // Hooks
-import { useZbdOffersMonthlyContest } from '../hooks/query/useZbdOffersMonthlyContest';
 import { useAds } from '../hooks/query/useAds';
+import { useZbdOffersMonthlyContest } from '../hooks/query/useZbdOffersMonthlyContest';
 &nbsp;
 // Constants
-import { spacing, vars, typo, colors } from '../theme';
 import { ZBD_WEB_CONTESTS } from '../constants/app-links';
+import { colors, spacing, typo, vars } from '../theme';
 &nbsp;
 // Utils
 import { formatFiatNoDecimals, formatSats } from '../utils/amounts';
 import { invalidateContestQueries } from '../utils/contests';
 &nbsp;
 // Assets
-import sparkle from '../assets/images/sparkle.png';
-import moneyBag from '../assets/images/money-bag.png';
-import stacks from '../assets/images/stacks.png';
 import bitcoinSideways from '../assets/images/bitcoin-sideways.png';
+import moneyBag from '../assets/images/money-bag.png';
+import sparkle from '../assets/images/sparkle.png';
+import stacks from '../assets/images/stacks.png';
 &nbsp;
 // Components
-import { TimeLeftCard } from './time-left-card';
 import { Button } from './atoms/button';
 import { PrimaryLabel } from './atoms/styled-atoms/styled';
+import { TimeLeftCard } from './time-left-card';
 &nbsp;
 // Types
 import { ButtonTypes } from '../types/components/atoms/button';
@@ -747,8 +757,8 @@ export const ContestCard = ({ displayedInHomePage = <span class="branch-0 cbranc
         &lt;TimeLeftCardWrapper
           endDate={contestDeadline}
           onFinish={invalidateContestQueries}
-          prefixText="Next draw in "
-          suffixText=""
+          prefixText='Next draw in '
+          suffixText=''
           icon={&lt;BitcoinSideways source={bitcoinSideways} /&gt;}
           style={{ backgroundColor: colors.yellow3, right: null }}
           textColor={colors.blackBlue}
@@ -767,7 +777,11 @@ export const ContestCard = ({ displayedInHomePage = <span class="branch-0 cbranc
         &lt;/PrizeTitleContainer&gt;
         &lt;PrizeSmallDescription&gt;Your entries: {numberOfEntries}&lt;/PrizeSmallDescription&gt;
       &lt;/PrizeContainer&gt;
-      &lt;Button type={ButtonTypes.MAGIC_BLUE_BUTTON} label="Enter now + get 5 free sats!" onPress={onButtonPress} /&gt;
+      &lt;Button
+        type={ButtonTypes.MAGIC_BLUE_BUTTON}
+        label='Enter now + get 5 free sats!'
+        onPress={onButtonPress}
+      /&gt;
       &lt;ProgressContainer&gt;
         &lt;ProgressBarFill fillPercent={percentageCompleted} /&gt;
         &lt;MultiplierBadge&gt;
@@ -777,8 +791,9 @@ export const ContestCard = ({ displayedInHomePage = <span class="branch-0 cbranc
       &lt;ProgressText&gt;
         {nextMultiplier ? (
           &lt;&gt;
-            Earn &lt;ProgressTextBold&gt;{formatSats(String(neededSatsForNextMultiplier))}&lt;/ProgressTextBold&gt; more sats to{' '}
-            &lt;ProgressTextBold&gt;{nextMultiplier}x your entries&lt;/ProgressTextBold&gt;
+            Earn{' '}
+            &lt;ProgressTextBold&gt;{formatSats(String(neededSatsForNextMultiplier))}&lt;/ProgressTextBold&gt;{' '}
+            more sats to &lt;ProgressTextBold&gt;{nextMultiplier}x your entries&lt;/ProgressTextBold&gt;
           &lt;/&gt;
         ) : (
           &lt;&gt;
@@ -796,7 +811,7 @@ export const ContestCard = ({ displayedInHomePage = <span class="branch-0 cbranc
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-07-11T17:58:45.022Z
+                at 2025-07-22T19:25:09.209Z
             </div>
         <script src="../prettify.js"></script>
         <script>

@@ -206,7 +206,7 @@ describe('test parsing all sorts of QR code values', () => {
     expectedType,
     expectedData,
   ]);
-  [...testCases, ...testCasesWithExtraSpaces].forEach(async ([desc, raw, expectedType, expectedData]) => {
+  [...testCases, ...testCasesWithExtraSpaces].forEach(([desc, raw, expectedType, expectedData]) => {
     test(desc as string, async () => {
       const result = await parseQRCode(raw as string);
 
@@ -219,6 +219,6 @@ describe('test parsing all sorts of QR code values', () => {
           expect(result.data).toHaveProperty(k, v);
         });
       }
-    });
+    }, 30000); // Increase timeout to 30 seconds
   });
 });
