@@ -5,31 +5,36 @@
  * permission of Zebedee, Inc. and its affiliates.
  */
 
-import messaging from "@react-native-firebase/messaging";
-import * as Sentry from "@sentry/react-native";
+// import messaging from "@react-native-firebase/messaging";
+// import * as Sentry from "@sentry/react-native";
 import { registerRootComponent } from "expo";
 import "react-native-gesture-handler";
 
 // Main App
-import App from "./App";
+// import App from "./App";
 
 // Profiler
-import "./wdyr";
+// import "./wdyr";
 
 // Utils
-import { setAppWokeUpFromPn } from "./src/utils/push-notifications";
+// import { setAppWokeUpFromPn } from "./src/utils/push-notifications";
+import { Text, View } from "react-native";
 
 // Components
 
 // Handle background push notifications
-messaging().setBackgroundMessageHandler(async (remoteMessage) => {
-  console.log("Message handled in the background!", remoteMessage);
-  setAppWokeUpFromPn();
+// messaging().setBackgroundMessageHandler(async (remoteMessage) => {
+//   console.log("Message handled in the background!", remoteMessage);
+//   setAppWokeUpFromPn();
 
-  // Prevent unnecessary wake-ups
-  return;
-});
+//   // Prevent unnecessary wake-ups
+//   return;
+// });
 
 // Wrap **first**, then register
-const Root = Sentry.wrap(App);
-registerRootComponent(Root);
+// const Root = Sentry.wrap(App);
+registerRootComponent(() => (
+  <View>
+    <Text>aaaaaa</Text>
+  </View>
+));
