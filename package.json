@@ -142,6 +142,7 @@
     "react-native-qrcode-svg": "6.3.2",
     "react-native-raw-bottom-sheet": "3.0.0",
     "react-native-reanimated": "~3.17.4",
+    "react-native-reanimated-carousel": "^4.0.2",
     "react-native-remix-icon": "0.3.0",
     "react-native-responsive-dimensions": "3.0.0",
     "react-native-restart": "0.0.27",
