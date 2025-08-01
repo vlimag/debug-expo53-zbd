@@ -38,7 +38,7 @@ react {
     //   The list of variants to that are debuggable. For those we're going to
     //   skip the bundling of the JS bundle and the assets. By default is just 'debug'.
     //   If you add flavors like lite, prod, etc. you'll have to list your debuggableVariants.
-    // debuggableVariants = ["liteDebug", "prodDebug"]
+    debuggableVariants = ["productionDebug", "previewDebug", "qaDebug", "devDebug"]
 
     /* Bundling */
     //   A list containing the node command and its flags. Default is just 'node'.
@@ -92,21 +92,70 @@ apply from: new File(["node", "--print", "require.resolve('@sentry/react-native/
 android {
     ndkVersion rootProject.ext.ndkVersion
 
+    buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
+
+    flavorDimensions "default"
+
+    productFlavors {
+        production {
+            minSdkVersion rootProject.ext.minSdkVersion
+            applicationId 'io.zebedee.wallet'
+            targetSdkVersion rootProject.ext.targetSdkVersion
+            resValue "string", "app_name", 'ZBD'
+            testBuildType "release"
+            manifestPlaceholders = [
+                appIcon: "@mipmap/ic_launcher"
+            ]
+        }
+        preview {
+            minSdkVersion rootProject.ext.minSdkVersion
+            applicationId 'io.zebedee.preview.wallet'
+            targetSdkVersion rootProject.ext.targetSdkVersion
+            resValue "string", "app_name", 'ZBD PREVIEW'
+            testBuildType "release"
+            manifestPlaceholders = [
+                appIcon: "@mipmap/ic_launcher"
+            ]
+        }
+        qa {
+            minSdkVersion rootProject.ext.minSdkVersion
+            applicationId 'io.zebedee.qa.wallet'
+            targetSdkVersion rootProject.ext.targetSdkVersion
+            resValue "string", "app_name", 'ZBD QA'
+            manifestPlaceholders = [
+                appIcon: "@mipmap/ic_launcher_qa"
+            ]
+        }
+        dev {
+            minSdkVersion rootProject.ext.minSdkVersion
+            applicationId 'io.zebedee.dev.wallet'
+            targetSdkVersion rootProject.ext.targetSdkVersion
+            resValue "string", "app_name", 'ZBD DEV'
+            manifestPlaceholders = [
+                appIcon: "@mipmap/ic_launcher_dev"
+            ]
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
 
     namespace 'io.zebedee.wallet'
     defaultConfig {
         multiDexEnabled true
 
         applicationId 'io.zebedee.wallet'
-        minSdkVersion 25
+        minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0.0"
         
-        // Fix for react-native-app-auth placeholder
+        buildConfigField("boolean", "REACT_NATIVE_UNSTABLE_USE_RUNTIME_SCHEDULER_ALWAYS", (findProperty("reactNative.unstable_useRuntimeSchedulerAlways") ?: true).toString())
         manifestPlaceholders = [
-            appAuthRedirectScheme: 'io.zebedee.wallet'
+            appAuthRedirectScheme: "io.zebedee.wallet"
         ]
     }
     signingConfigs {
@@ -129,6 +178,22 @@ android {
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
             crunchPngs (findProperty('android.enablePngCrunchInReleaseBuilds')?.toBoolean() ?: true)
+        }
+    }
+
+    // applicationVariants are e.g. debug, release
+    applicationVariants.all { variant ->
+        variant.outputs.each { output ->
+            // For each separate APK per architecture, set a unique version code as described here:
+            // https://developer.android.com/studio/build/configure-apk-splits.html
+            // Example: versionCode 1 will generate 1001 for armeabi-v7a, 1002 for x86, etc.
+            def versionCodes = ["armeabi-v7a": 1, "x86": 2, "arm64-v8a": 3, "x86_64": 4]
+            def abi = output.getFilter(com.android.build.OutputFile.ABI)
+            if (abi != null) {  // null for the universal-debug, universal-release variants
+                output.versionCodeOverride =
+                        defaultConfig.versionCode * 1000 + versionCodes.get(abi)
+            }
+
         }
     }
     packagingOptions {

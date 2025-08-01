@@ -31,6 +31,14 @@ project.ext {
     excludeAppGlideModule = true
 }
 
+ext {
+    buildToolsVersion = "35.0.0"
+    minSdkVersion = 25
+    compileSdkVersion = 35
+    targetSdkVersion = 35
+    ndkVersion = "26.1.10909125"
+}
+
 def reactNativeAndroidDir = new File(
   providers.exec {
     workingDir(rootDir)
